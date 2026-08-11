@@ -1,0 +1,56 @@
+<html><head><title>ASH Report</title></head><body>
+<h1 class="awr">ASH Report</h1>
+
+<table border="0" class="tdiff" summary="This table displays database instance information">
+<tr><th>DB Name</th><th>DB Id</th><th>Instance</th><th>Inst Num</th><th>Release</th><th>RAC</th></tr>
+<tr><td>BILLPRD</td><td>1928374655</td><td>billprd1</td><td>1</td><td>19.0.0.0.0</td><td>NO</td></tr>
+</table>
+
+<table border="0" class="tdiff" summary="This table displays ash report analysis period">
+<tr><th>&nbsp;</th><th>Sample Time</th><th>Data Source</th></tr>
+<tr><td>Analysis Begin Time:</td><td>10-Aug-26 09:20:00</td><td>V$ACTIVE_SESSION_HISTORY</td></tr>
+<tr><td>Analysis End Time:</td><td>10-Aug-26 09:35:00</td><td>V$ACTIVE_SESSION_HISTORY</td></tr>
+<tr><td>Elapsed Time:</td><td>15.0 (mins)</td><td>&nbsp;</td></tr>
+<tr><td>Sample Count:</td><td>4,204</td><td>&nbsp;</td></tr>
+</table>
+
+<a class="awr" name="top-events"></a><h3 class="awr">Top User Events</h3>
+<table border="0" class="tdiff" summary="This table displays top user events">
+<tr><th>Event</th><th>Event Class</th><th>% Event</th><th>Avg Active Sessions</th></tr>
+<tr><td>enq: TX - row lock contention</td><td>Application</td><td>44.20</td><td>2.11</td></tr>
+<tr><td>log file sync</td><td>Commit</td><td>21.80</td><td>1.04</td></tr>
+<tr><td>CPU + Wait for CPU</td><td>CPU</td><td>18.10</td><td>0.87</td></tr>
+<tr><td>SQL*Net message from client</td><td>Idle</td><td>9.40</td><td>0.45</td></tr>
+</table>
+
+<a class="awr" name="top-blocking"></a><h3 class="awr">Top Blocking Sessions</h3>
+<table border="0" class="tdiff" summary="This table displays top blocking sessions">
+<tr><th>Blocking Sid (Inst)</th><th>% Activity</th><th>Event Caused</th><th>% Event</th><th># Blocked Sessions</th><th>User</th><th>Program</th><th>SQL Id</th></tr>
+<tr><td>412( 1)</td><td>38.10</td><td>enq: TX - row lock contention</td><td>38.10</td><td>27</td><td>BILLING</td><td>BILLING_BATCH</td><td>3m6xnnx7z3wz5</td></tr>
+</table>
+
+<a class="awr" name="top-sql"></a><h3 class="awr">Top SQL with Top Events</h3>
+<table border="0" class="tdiff" summary="This table displays top sql with top events">
+<tr><th>SQL ID</th><th>Planhash</th><th>Sampled # of Executions</th><th>% Activity</th><th>Event</th><th>% Event</th></tr>
+<tr><td>3m6xnnx7z3wz5</td><td>2841159993</td><td>1,204</td><td>52.40</td><td>enq: TX - row lock contention</td><td>38.10</td></tr>
+<tr><td>28x8hacg9n8jw</td><td>1104882201</td><td>4</td><td>14.20</td><td>direct path read temp</td><td>11.80</td></tr>
+</table>
+
+<a class="awr" name="top-rowsource"></a><h3 class="awr">Top SQL with Top Row Sources</h3>
+<table border="0" class="tdiff" summary="This table displays top sql with top row sources">
+<tr><th>SQL ID</th><th>PlanHash</th><th>% Activity</th><th>Row Source</th><th>% RwSrc</th></tr>
+<tr><td>28x8hacg9n8jw</td><td>1104882201</td><td>14.20</td><td>HASH JOIN - line 4</td><td>11.80</td></tr>
+</table>
+
+<a class="awr" name="activity-over-time"></a><h3 class="awr">Activity Over Time</h3>
+<table border="0" class="tdiff" summary="This table displays activity over time">
+<tr><th>Slot Time (Duration)</th><th>Slot Count</th><th>Event</th><th>% Activity</th></tr>
+<tr><td>09:20:00 (3.0 min)</td><td>104</td><td>CPU + Wait for CPU</td><td>4.10</td></tr>
+<tr><td>09:23:00 (3.0 min)</td><td>121</td><td>CPU + Wait for CPU</td><td>4.80</td></tr>
+<tr><td>09:26:00 (3.0 min)</td><td>2,884</td><td>enq: TX - row lock contention</td><td>68.60</td></tr>
+<tr><td>09:29:00 (3.0 min)</td><td>142</td><td>log file sync</td><td>5.40</td></tr>
+<tr><td>09:32:00 (3.0 min)</td><td>118</td><td>log file sync</td><td>4.50</td></tr>
+</table>
+
+<p>End of Report</p>
+</body></html>

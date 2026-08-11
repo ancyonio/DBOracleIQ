@@ -1,0 +1,96 @@
+<html><head><title>AWR Global Report</title></head><body class="awr">
+<h1 class="awr">WORKLOAD REPOSITORY RAC report for</h1>
+
+<table border="0" class="tdiff" summary="This table displays database instance information">
+<tr><th>DB Name</th><th>DB Id</th><th>Instance</th><th>Inst Num</th><th>Startup Time</th><th>Release</th><th>RAC</th><th>Edition</th></tr>
+<tr><td>TRADEPRD</td><td>2244668800</td><td>tradeprd1</td><td>1</td><td>01-Aug-26 04:10</td><td>19.0.0.0.0</td><td>YES</td><td>EE</td></tr>
+</table>
+
+<a class="awr" name="racstats"></a><h3 class="awr">RAC Statistics - Instances included in this report</h3>
+<table border="0" class="tdiff" summary="This table displays database instances included in this report">
+<tr><th>Instance</th><th>Inst Num</th><th>Host</th><th>Sessions</th><th>DB Time (mins)</th><th>% DB Time</th></tr>
+<tr><td>tradeprd1</td><td>1</td><td>rac-node-a</td><td>310</td><td>402.60</td><td>84.1</td></tr>
+<tr><td>tradeprd2</td><td>2</td><td>rac-node-b</td><td>96</td><td>76.10</td><td>15.9</td></tr>
+</table>
+
+<table border="0" class="tdiff" summary="This table displays host information">
+<tr><th>Host Name</th><th>Platform</th><th>CPUs</th><th>Cores</th><th>Sockets</th><th>Memory (GB)</th></tr>
+<tr><td>rac-node-a</td><td>Linux x86 64-bit</td><td>32</td><td>16</td><td>2</td><td>512.00</td></tr>
+</table>
+
+<table border="0" class="tdiff" summary="This table displays snapshot information">
+<tr><th>&nbsp;</th><th>Snap Id</th><th>Snap Time</th><th>Sessions</th><th>Cursors/Session</th></tr>
+<tr><td>Begin Snap:</td><td>91044</td><td>14-Aug-26 10:00:03</td><td>406</td><td>4.1</td></tr>
+<tr><td>End Snap:</td><td>91045</td><td>14-Aug-26 11:00:08</td><td>412</td><td>4.2</td></tr>
+<tr><td>Elapsed:</td><td>60.08 (mins)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>DB Time:</td><td>478.70 (mins)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<a class="awr" name="loadprofile"></a><h3 class="awr">Load Profile</h3>
+<table border="0" class="tdiff" summary="This table displays load profile">
+<tr><th>&nbsp;</th><th>Per Second</th><th>Per Transaction</th></tr>
+<tr><td>DB Time(s):</td><td>8.0</td><td>0.1</td></tr>
+<tr><td>DB CPU(s):</td><td>2.1</td><td>0.0</td></tr>
+<tr><td>Executes (SQL):</td><td>4,102.7</td><td>44.1</td></tr>
+<tr><td>Transactions:</td><td>93.1</td><td>&nbsp;</td></tr>
+</table>
+
+<a class="awr" name="gcload"></a><h3 class="awr">Global Cache Load Profile</h3>
+<table border="0" class="tdiff" summary="This table displays global cache load profile">
+<tr><th>&nbsp;</th><th>Per Second</th><th>Per Transaction</th></tr>
+<tr><td>Global Cache blocks received:</td><td>18,204.10</td><td>195.53</td></tr>
+<tr><td>Global Cache blocks served:</td><td>17,880.44</td><td>192.05</td></tr>
+<tr><td>GCS/GES messages received:</td><td>44,102.60</td><td>473.71</td></tr>
+<tr><td>GCS/GES messages sent:</td><td>43,880.10</td><td>471.32</td></tr>
+<tr><td>DBWR Fusion writes:</td><td>412.60</td><td>4.43</td></tr>
+</table>
+
+<a class="awr" name="gceff"></a><h3 class="awr">Global Cache Efficiency Percentages (Target local+remote 100%)</h3>
+<table border="0" class="tdiff" summary="This table displays global cache efficiency percentages">
+<tr><td>Buffer access - local cache %:</td><td>62.40</td><td>Buffer access - remote cache %:</td><td>34.10</td></tr>
+<tr><td>Buffer access - disk %:</td><td>3.50</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<a class="awr" name="gcworkload"></a><h3 class="awr">Global Cache and Enqueue Services - Workload Characteristics</h3>
+<table border="0" class="tdiff" summary="This table displays global cache and enqueue services workload characteristics">
+<tr><td>Avg global enqueue get time (ms):</td><td>1.21</td></tr>
+<tr><td>Avg global cache cr block receive time (ms):</td><td>8.44</td></tr>
+<tr><td>Avg global cache current block receive time (ms):</td><td>6.92</td></tr>
+<tr><td>Avg global cache cr block build time (ms):</td><td>0.02</td></tr>
+<tr><td>Avg global cache cr block flush time (ms):</td><td>2.10</td></tr>
+</table>
+
+<a class="awr" name="top-events-fg"></a><h3 class="awr">Top 10 Foreground Events by Total Wait Time</h3>
+<table border="0" class="tdiff" summary="This table displays top 10 foreground wait events by total wait time">
+<tr><th>Event</th><th>Waits</th><th>Total Wait Time (sec)</th><th>Avg Wait</th><th>% DB time</th><th>Wait Class</th></tr>
+<tr><td>gc buffer busy acquire</td><td>1,884,220</td><td>9,884.2</td><td>5.25ms</td><td>34.4</td><td>Cluster</td></tr>
+<tr><td>gc cr block busy</td><td>988,204</td><td>6,102.7</td><td>6.18ms</td><td>21.2</td><td>Cluster</td></tr>
+<tr><td>DB CPU</td><td>&nbsp;</td><td>7,584.1</td><td>&nbsp;</td><td>26.4</td><td>&nbsp;</td></tr>
+<tr><td>enq: TX - index contention</td><td>204,118</td><td>2,204.6</td><td>10.80ms</td><td>7.7</td><td>Concurrency</td></tr>
+<tr><td>SQL*Net message from client</td><td>8,204,118</td><td>288,204.1</td><td>35.13ms</td><td>1003.4</td><td>Idle</td></tr>
+</table>
+
+<a class="awr" name="timemodel"></a><h3 class="awr">Time Model Statistics</h3>
+<table border="0" class="tdiff" summary="This table displays time model statistics">
+<tr><th>Statistic Name</th><th>Time (s)</th><th>% of DB Time</th></tr>
+<tr><td>sql execute elapsed time</td><td>27,884.10</td><td>97.10</td></tr>
+<tr><td>DB CPU</td><td>7,584.12</td><td>26.41</td></tr>
+<tr><td>PL/SQL execution elapsed time</td><td>1,204.60</td><td>4.19</td></tr>
+<tr><td>parse time elapsed</td><td>188.40</td><td>0.66</td></tr>
+<tr><td>hard parse elapsed time</td><td>92.10</td><td>0.32</td></tr>
+</table>
+
+<a class="awr" name="sqlelapsed"></a><h3 class="awr">SQL ordered by Elapsed Time</h3>
+<table border="0" class="tdiff" summary="This table displays top sql by elapsed time">
+<tr><th>Elapsed Time (s)</th><th>Executions</th><th>Elapsed Time per Exec (s)</th><th>%Total</th><th>SQL Id</th><th>SQL Module</th><th>SQL Text</th></tr>
+<tr><td>9,204.10</td><td>4,102,118</td><td>0.0022</td><td>32.05</td><td>b2k9dnvvq1x7m</td><td>TRADE_CAPTURE</td><td>INSERT INTO trades ...</td></tr>
+</table>
+
+<a class="awr" name="completesqltext"></a><h3 class="awr">Complete List of SQL Text</h3>
+<table border="0" class="tdiff" summary="This table displays the complete list of sql text">
+<tr><th>SQL Id</th><th>SQL Text</th></tr>
+<tr><td>b2k9dnvvq1x7m</td><td>INSERT INTO trades (trade_id, book_id, qty) VALUES (trade_seq.NEXTVAL, :1, :2)</td></tr>
+</table>
+
+<p>End of Report</p>
+</body></html>

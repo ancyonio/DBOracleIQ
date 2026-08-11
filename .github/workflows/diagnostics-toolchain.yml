@@ -1,0 +1,141 @@
+name: Diagnostics Toolchain
+
+# Tests the deterministic AWR/ASH analysis toolchain: parser accuracy against
+# fixture reports, the validity gate's refusals, redaction, SQL_ID correlation
+# and the output contract. These are the tests that keep Section 17 of
+# ValidationPrompt.md honest — without them the AWR feature is UNVALIDATED.
+
+on:
+  push:
+    paths:
+      - "tools/**"
+      - "sql/**"
+      - ".claude/**"
+      - ".github/workflows/diagnostics-toolchain.yml"
+  pull_request:
+    paths:
+      - "tools/**"
+      - "sql/**"
+      - ".claude/**"
+      - ".github/workflows/diagnostics-toolchain.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: oracle_diag tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install test dependencies
+        # The toolchain itself is stdlib-only by design, so it runs on a locked
+        # down DBA workstation. Only the test runner is installed here.
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Run the test suite
+        working-directory: tools
+        run: python -m pytest tests -q
+
+      - name: Smoke-test the CLI end to end
+        working-directory: tools
+        run: |
+          set -euo pipefail
+          python -m oracle_diag analyze tests/fixtures/awr_19c_billing.html \
+            --repo tests/fixtures/repo --out /tmp/awr.md
+          python -m oracle_diag compare tests/fixtures/awr_19c_billing.html \
+            tests/fixtures/awr_billing_after.html --out /tmp/compare.md
+          python -m oracle_diag ash tests/fixtures/ashrpt_billing.html --out /tmp/ash.md
+          python -m oracle_diag analyze tests/fixtures/awr_19c_billing.html \
+            --repo tests/fixtures/repo --format json --out /tmp/awr.json
+          python -c "import json;json.load(open('/tmp/awr.json'))"
+
+      - name: Assert the mandatory output-contract sections are present
+        run: |
+          set -euo pipefail
+          for section in \
+            "Not Determinable From This AWR" \
+            "Required Next Evidence" \
+            "Diagnostics Pack" \
+            "Unmatched SQL"
+          do
+            grep -q "$section" /tmp/awr.md \
+              || { echo "::error::missing required output section: $section"; exit 1; }
+          done
+
+      - name: Assert an unrepresentative window is refused, not analysed
+        working-directory: tools
+        run: |
+          set +e
+          python -m oracle_diag analyze tests/fixtures/awr_idle_24h.html --out /tmp/idle.md
+          code=$?
+          set -e
+          if [ "$code" -ne 2 ]; then
+            echo "::error::an idle 24h window must exit 2 (refused), got $code"; exit 1
+          fi
+          grep -q "AWR window is not representative" /tmp/idle.md \
+            || { echo "::error::refusal text missing"; exit 1; }
+          if grep -q "## Code-Correlated Findings" /tmp/idle.md; then
+            echo "::error::recommendations produced for an unrepresentative window"; exit 1
+          fi
+
+      - name: Assert no sensitive content leaks into the model-facing pack
+        run: |
+          set -euo pipefail
+          for marker in "jane.doe@example.com" "ora-prod-db01"; do
+            if grep -q "$marker" /tmp/awr.md /tmp/awr.json; then
+              echo "::error::unredacted sensitive content in the output: $marker"; exit 1
+            fi
+          done
+
+  security-gate:
+    name: PL/SQL security scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan shipped SQL for unsafe dynamic SQL and privilege problems
+        working-directory: tools
+        # The solution must pass the gate it enforces on user code.
+        run: python -m oracle_diag scan --repo ../sql --fail-on high
+
+      - name: Assert the scanner still detects a known-unsafe fixture
+        working-directory: tools
+        # A scanner that has quietly stopped detecting anything would otherwise
+        # make the step above pass for the wrong reason.
+        run: |
+          set +e
+          python -m oracle_diag scan --repo tests/fixtures/repo_insecure --fail-on high >/dev/null
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            echo "::error::the security scanner failed to flag the known-unsafe fixture"; exit 1
+          fi
+          echo "Scanner correctly flags the known-unsafe fixture."
+
+  version-gate:
+    name: Oracle version compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lint shipped SQL against the declared target release
+        working-directory: tools
+        run: python -m oracle_diag lint --repo ../sql --target 19c --strict

@@ -1,0 +1,31 @@
+SQL_ID  9uxbtqnvv1rfz, child number 0
+-------------------------------------
+SELECT o.order_id, c.name FROM orders o JOIN customers c ON c.customer_id =
+o.customer_id WHERE o.created_on >= :1 AND o.status = 'OPEN' ORDER BY
+o.created_on DESC
+
+Plan hash value: 884120397
+
+------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                             | Name              | Starts | E-Rows | A-Rows |   A-Time   | Buffers | Reads  | Used-Mem |
+------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                      |                   |      1 |        |   1204 |00:00:07.94 |    1598K|  98204 |          |
+|   1 |  SORT ORDER BY                        |                   |      1 |     12 |   1204 |00:00:07.94 |    1598K|  98204 |  412K (0)|
+|   2 |   NESTED LOOPS                        |                   |      1 |     12 |   1204 |00:00:07.88 |    1598K|  98204 |          |
+|   3 |    NESTED LOOPS                       |                   |      1 |     12 |   1204 |00:00:00.42 |     412K|  10204 |          |
+|*  4 |     TABLE ACCESS BY INDEX ROWID BATCHED| ORDERS           |      1 |     12 |   1204 |00:00:00.38 |     411K|  10200 |          |
+|*  5 |      INDEX RANGE SCAN                 | IX_ORDERS_CREATED |      1 |   4820 |   988204|00:00:00.11 |    2884 |    412 |          |
+|*  6 |     INDEX UNIQUE SCAN                 | PK_CUSTOMERS      |   1204 |      1 |   1204 |00:00:00.03 |     418 |      4 |          |
+|   7 |    TABLE ACCESS BY INDEX ROWID        | CUSTOMERS         |   1204 |      1 |   1204 |00:00:07.44 |    1186K|  88000 |          |
+------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   4 - filter("O"."STATUS"='OPEN')
+   5 - access("O"."CREATED_ON">=:1)
+   6 - access("C"."CUSTOMER_ID"="O"."CUSTOMER_ID")
+
+Note
+-----
+   - this is an adaptive plan

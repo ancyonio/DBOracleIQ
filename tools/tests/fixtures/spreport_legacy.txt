@@ -1,0 +1,70 @@
+STATSPACK report for
+
+Database    DB Id    Instance     Inst Num  Startup Time   Release     RAC
+~~~~~~~~ ----------- ------------ -------- --------------- ----------- ---
+          3312445566 sepdb               1 05-Aug-26 01:30 19.0.0.0.0  NO
+
+Host Name             Platform                CPUs Cores Sockets   Memory (G)
+~~~~ ---------------- ---------------------- ----- ----- ------- ------------
+     se-db-01         Linux x86 64-bit           4     4       1         32.0
+
+Snapshot       Snap Id     Snap Time      Sessions Curs/Sess Comment
+~~~~~~~~    ---------- ------------------ -------- --------- ------------------
+Begin Snap:       1044 13-Aug-26 20:00:02       42       1.9
+  End Snap:       1045 13-Aug-26 21:00:07       47       2.1
+   Elapsed:               60.08 (mins)
+   DB Time:               96.40 (mins)
+
+Cache Sizes                       Begin        End
+~~~~~~~~~~~                  ---------- ----------
+               Buffer Cache:     2,048M
+           Shared Pool Size:       512M
+
+Load Profile                    Per Second   Per Transaction
+~~~~~~~~~~~~                ---------------  ---------------
+                  Redo size:      881,204.1         12,004.2
+              Logical reads:       88,102.6          1,200.4
+                 User calls:          204.8              2.8
+               Parses (SQL):           88.2              1.2
+          Hard parses (SQL):           31.4              0.4
+             Executes (SQL):          602.1              8.2
+               Transactions:           73.4
+----------------------------------------------------------------------------
+
+Instance Efficiency Percentages
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            Buffer Nowait %:   99.91       Redo NoWait %:   99.99
+            Buffer  Hit   %:   91.20    In-memory Sort %:  100.00
+            Library Hit   %:   94.80        Soft Parse %:   64.40
+----------------------------------------------------------------------------
+
+Top 5 Timed Events
+~~~~~~~~~~~~~~~~~~
+                                                                   % Total
+Event                            Waits    Time (s)   Avg wait   Call Time
+------------------------------- ------ ----------- ---------- -----------
+CPU time                             0      2410.2       0.00        41.7
+latch: shared pool              412,880      1884.6       4.56        32.6
+db file sequential read         204,118       602.4       2.95        10.4
+log file sync                   264,102       288.1       1.09         5.0
+SQL*Net message from client   1,884,220     42,880.1      22.76       741.4
+----------------------------------------------------------------------------
+
+SQL ordered by Elapsed Time
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Elapsed                  Elapsed Time
+   Time (s)   Executions     per Exec (s)  %Total   %CPU    %IO    SQL Id
+---------- ------------ ---------------- ------- ------ ------ -------------
+   2884.10       884204           0.0033   49.86  62.10   3.40 f4t9qb2vn8xkd
+    602.40           44          13.6909   10.41  28.00  61.20 h2xk8vqp3mw1r
+----------------------------------------------------------------------------
+
+Complete List of SQL Text
+~~~~~~~~~~~~~~~~~~~~~~~~~
+f4t9qb2vn8xkd
+SELECT balance FROM accounts WHERE account_no = 4471029
+h2xk8vqp3mw1r
+SELECT /*+ full(t) */ COUNT(*) FROM ledger t WHERE posted_on > :1
+--------------------------------------------------------------------
+
+End of Report

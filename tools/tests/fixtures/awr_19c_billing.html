@@ -1,0 +1,181 @@
+<html><head><title>AWR Report for DB: BILLPRD</title></head>
+<body class="awr">
+<h1 class="awr">WORKLOAD REPOSITORY report for</h1>
+
+<table border="0" class="tdiff" summary="This table displays database instance information">
+<tr><th class="awrbg">DB Name</th><th class="awrbg">DB Id</th><th class="awrbg">Instance</th><th class="awrbg">Inst Num</th><th class="awrbg">Startup Time</th><th class="awrbg">Release</th><th class="awrbg">RAC</th><th class="awrbg">Edition</th></tr>
+<tr><td>BILLPRD</td><td>1928374655</td><td>billprd1</td><td>1</td><td>08-Aug-26 02:14</td><td>19.0.0.0.0</td><td>NO</td><td>EE</td></tr>
+</table>
+
+<table border="0" class="tdiff" summary="This table displays host information">
+<tr><th class="awrbg">Host Name</th><th class="awrbg">Platform</th><th class="awrbg">CPUs</th><th class="awrbg">Cores</th><th class="awrbg">Sockets</th><th class="awrbg">Memory (GB)</th></tr>
+<tr><td>ora-prod-db01.corp.example.com</td><td>Linux x86 64-bit</td><td>16</td><td>8</td><td>2</td><td>256.00</td></tr>
+</table>
+
+<table border="0" class="tdiff" summary="This table displays snapshot information">
+<tr><th class="awrbg">&nbsp;</th><th class="awrbg">Snap Id</th><th class="awrbg">Snap Time</th><th class="awrbg">Sessions</th><th class="awrbg">Cursors/Session</th></tr>
+<tr><td scope="row">Begin Snap:</td><td>48120</td><td>10-Aug-26 09:00:11</td><td>142</td><td>3.2</td></tr>
+<tr><td scope="row">End Snap:</td><td>48121</td><td>10-Aug-26 10:00:14</td><td>151</td><td>3.4</td></tr>
+<tr><td scope="row">Elapsed:</td><td>60.05 (mins)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td scope="row">DB Time:</td><td>214.71 (mins)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<a class="awr" name="loadprofile"></a>
+<h3 class="awr">Load Profile</h3>
+<table border="0" class="tdiff" summary="This table displays load profile">
+<tr><th class="awrbg">&nbsp;</th><th class="awrbg">Per Second</th><th class="awrbg">Per Transaction</th><th class="awrbg">Per Exec</th><th class="awrbg">Per Call</th></tr>
+<tr><td scope="row">DB Time(s):</td><td>3.6</td><td>0.0</td><td>0.00</td><td>0.00</td></tr>
+<tr><td scope="row">DB CPU(s):</td><td>0.8</td><td>0.0</td><td>0.00</td><td>0.00</td></tr>
+<tr><td scope="row">Redo size (bytes):</td><td>4,812,004.1</td><td>35,610.2</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td scope="row">Logical read (blocks):</td><td>412,880.5</td><td>3,055.1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td scope="row">Block changes:</td><td>28,114.9</td><td>208.0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td scope="row">Physical read (blocks):</td><td>9,884.2</td><td>73.1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td scope="row">User calls:</td><td>1,204.8</td><td>8.9</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td scope="row">Parses (SQL):</td><td>412.2</td><td>3.1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td scope="row">Hard parses (SQL):</td><td>61.4</td><td>0.5</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td scope="row">Executes (SQL):</td><td>2,940.7</td><td>21.8</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td scope="row">Rollbacks:</td><td>0.4</td><td>0.0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td scope="row">Transactions:</td><td>135.1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<a class="awr" name="instefficiency"></a>
+<h3 class="awr">Instance Efficiency Percentages (Target 100%)</h3>
+<table border="0" class="tdiff" summary="This table displays instance efficiency percentages">
+<tr><th class="awrbg">Buffer Nowait %</th><th class="awrbg">Redo NoWait %</th><th class="awrbg">Buffer Hit %</th><th class="awrbg">In-memory Sort %</th><th class="awrbg">Library Hit %</th><th class="awrbg">Soft Parse %</th><th class="awrbg">Execute to Parse %</th><th class="awrbg">Latch Hit %</th></tr>
+<tr><td>99.87</td><td>100.00</td><td>87.62</td><td>100.00</td><td>96.11</td><td>85.10</td><td>85.98</td><td>99.92</td></tr>
+</table>
+
+<a class="awr" name="top-events-fg"></a>
+<h3 class="awr">Top 10 Foreground Events by Total Wait Time</h3>
+<table border="0" class="tdiff" summary="This table displays top 10 foreground wait events by total wait time">
+<tr><th class="awrbg">Event</th><th class="awrbg">Waits</th><th class="awrbg">Total Wait Time (sec)</th><th class="awrbg">Avg Wait</th><th class="awrbg">% DB time</th><th class="awrbg">Wait Class</th></tr>
+<tr><td>log file sync</td><td>486,190</td><td>5,307.6</td><td>10.92ms</td><td>41.2</td><td>Commit</td></tr>
+<tr><td>DB CPU</td><td>&nbsp;</td><td>2,834.2</td><td>&nbsp;</td><td>22.0</td><td>&nbsp;</td></tr>
+<tr><td>db file sequential read</td><td>1,884,220</td><td>2,447.7</td><td>1.30ms</td><td>19.0</td><td>User I/O</td></tr>
+<tr><td>buffer busy waits</td><td>204,118</td><td>850.3</td><td>4.17ms</td><td>6.6</td><td>Concurrency</td></tr>
+<tr><td>enq: TX - index contention</td><td>44,027</td><td>425.1</td><td>9.66ms</td><td>3.3</td><td>Concurrency</td></tr>
+<tr><td>SQL*Net message from client</td><td>4,338,921</td><td>184,772.4</td><td>42.59ms</td><td>1434.4</td><td>Idle</td></tr>
+<tr><td>direct path read temp</td><td>18,442</td><td>212.8</td><td>11.54ms</td><td>1.7</td><td>User I/O</td></tr>
+<tr><td>latch: shared pool</td><td>92,006</td><td>131.4</td><td>1.43ms</td><td>1.0</td><td>Concurrency</td></tr>
+</table>
+
+<a class="awr" name="waitclasses"></a>
+<h3 class="awr">Wait Classes by Total Wait Time</h3>
+<table border="0" class="tdiff" summary="This table displays wait classes by total wait time">
+<tr><th class="awrbg">Wait Class</th><th class="awrbg">Waits</th><th class="awrbg">Total Wait Time (sec)</th><th class="awrbg">Avg Wait</th><th class="awrbg">% DB time</th></tr>
+<tr><td>Commit</td><td>486,190</td><td>5,307.6</td><td>10.92ms</td><td>41.2</td></tr>
+<tr><td>User I/O</td><td>1,910,004</td><td>2,668.1</td><td>1.40ms</td><td>20.7</td></tr>
+<tr><td>Concurrency</td><td>340,151</td><td>1,412.9</td><td>4.15ms</td><td>11.0</td></tr>
+</table>
+
+<a class="awr" name="timemodel"></a>
+<h3 class="awr">Time Model Statistics</h3>
+<table border="0" class="tdiff" summary="This table displays time model statistics">
+<tr><th class="awrbg">Statistic Name</th><th class="awrbg">Time (s)</th><th class="awrbg">% of DB Time</th></tr>
+<tr><td>sql execute elapsed time</td><td>11,884.20</td><td>92.25</td></tr>
+<tr><td>PL/SQL execution elapsed time</td><td>4,102.66</td><td>31.85</td></tr>
+<tr><td>DB CPU</td><td>2,834.21</td><td>22.00</td></tr>
+<tr><td>parse time elapsed</td><td>944.10</td><td>7.33</td></tr>
+<tr><td>hard parse elapsed time</td><td>812.44</td><td>6.31</td></tr>
+<tr><td>connection management call elapsed time</td><td>41.02</td><td>0.32</td></tr>
+<tr><td>DB time</td><td>12,882.60</td><td>&nbsp;</td></tr>
+</table>
+
+<a class="awr" name="hostcpu"></a>
+<h3 class="awr">Host CPU</h3>
+<table border="0" class="tdiff" summary="This table displays host cpu statistics">
+<tr><th class="awrbg">CPUs</th><th class="awrbg">Cores</th><th class="awrbg">Sockets</th><th class="awrbg">Load Begin</th><th class="awrbg">Load End</th><th class="awrbg">%User</th><th class="awrbg">%System</th><th class="awrbg">%Idle</th></tr>
+<tr><td>16</td><td>8</td><td>2</td><td>2.10</td><td>3.90</td><td>18.4</td><td>6.2</td><td>72.1</td></tr>
+</table>
+
+<a class="awr" name="sqlelapsed"></a>
+<h3 class="awr">SQL ordered by Elapsed Time</h3>
+<table border="0" class="tdiff" summary="This table displays top sql by elapsed time">
+<tr><th class="awrbg">Elapsed Time (s)</th><th class="awrbg">Executions</th><th class="awrbg">Elapsed Time per Exec (s)</th><th class="awrbg">%Total</th><th class="awrbg">%CPU</th><th class="awrbg">%IO</th><th class="awrbg">SQL Id</th><th class="awrbg">Plan Hash</th><th class="awrbg">SQL Module</th><th class="awrbg">SQL Text</th></tr>
+<tr><td>3,452.10</td><td>486,204</td><td>0.0071</td><td>26.80</td><td>18.10</td><td>9.40</td><td>3m6xnnx7z3wz5</td><td>2841159993</td><td>BILLING_BATCH</td><td>UPDATE billing_charges SET amount = ...</td></tr>
+<tr><td>1,184.60</td><td>12</td><td>98.7167</td><td>9.20</td><td>44.20</td><td>38.10</td><td>28x8hacg9n8jw</td><td>1104882201</td><td>BILLING_BATCH</td><td>INSERT INTO billing_run_summary ...</td></tr>
+<tr><td>695.40</td><td>1,240</td><td>0.5608</td><td>5.40</td><td>62.00</td><td>11.20</td><td>9uxbtqnvv1rfz</td><td>3390221871</td><td>JDBC Thin Client</td><td>SELECT o.order_id, c.name FROM orders o ...</td></tr>
+<tr><td>301.20</td><td>8,304</td><td>0.0363</td><td>2.34</td><td>81.00</td><td>2.10</td><td>2b064ybzkwf1y</td><td>1935744712</td><td>&nbsp;</td><td>select /*+ rule */ o.name from obj$ o ...</td></tr>
+</table>
+
+<a class="awr" name="sqlgets"></a>
+<h3 class="awr">SQL ordered by Gets</h3>
+<table border="0" class="tdiff" summary="This table displays top sql by buffer gets">
+<tr><th class="awrbg">Buffer Gets</th><th class="awrbg">Executions</th><th class="awrbg">Gets per Exec</th><th class="awrbg">%Total</th><th class="awrbg">Elapsed Time (s)</th><th class="awrbg">%CPU</th><th class="awrbg">%IO</th><th class="awrbg">SQL Id</th><th class="awrbg">SQL Module</th><th class="awrbg">SQL Text</th></tr>
+<tr><td>418,204,110</td><td>12</td><td>34,850,342.5</td><td>28.10</td><td>1,184.60</td><td>44.20</td><td>38.10</td><td>28x8hacg9n8jw</td><td>BILLING_BATCH</td><td>INSERT INTO billing_run_summary ...</td></tr>
+<tr><td>102,884,220</td><td>486,204</td><td>211.6</td><td>6.90</td><td>3,452.10</td><td>18.10</td><td>9.40</td><td>3m6xnnx7z3wz5</td><td>BILLING_BATCH</td><td>UPDATE billing_charges SET amount = ...</td></tr>
+</table>
+
+<a class="awr" name="sqlexec"></a>
+<h3 class="awr">SQL ordered by Executions</h3>
+<table border="0" class="tdiff" summary="This table displays top sql by executions">
+<tr><th class="awrbg">Executions</th><th class="awrbg">Rows Processed</th><th class="awrbg">Rows per Exec</th><th class="awrbg">Elapsed Time (s)</th><th class="awrbg">%CPU</th><th class="awrbg">%IO</th><th class="awrbg">SQL Id</th><th class="awrbg">SQL Module</th><th class="awrbg">SQL Text</th></tr>
+<tr><td>486,204</td><td>486,204</td><td>1.0</td><td>3,452.10</td><td>18.10</td><td>9.40</td><td>3m6xnnx7z3wz5</td><td>BILLING_BATCH</td><td>UPDATE billing_charges SET amount = ...</td></tr>
+<tr><td>8,304</td><td>8,304</td><td>1.0</td><td>301.20</td><td>81.00</td><td>2.10</td><td>2b064ybzkwf1y</td><td>&nbsp;</td><td>select /*+ rule */ o.name from obj$ o ...</td></tr>
+</table>
+
+<a class="awr" name="sqlparse"></a>
+<h3 class="awr">SQL ordered by Parse Calls</h3>
+<table border="0" class="tdiff" summary="This table displays top sql by parse calls">
+<tr><th class="awrbg">Parse Calls</th><th class="awrbg">Executions</th><th class="awrbg">% Total Parses</th><th class="awrbg">SQL Id</th><th class="awrbg">SQL Module</th><th class="awrbg">SQL Text</th></tr>
+<tr><td>1,238</td><td>1,240</td><td>0.08</td><td>9uxbtqnvv1rfz</td><td>JDBC Thin Client</td><td>SELECT o.order_id, c.name FROM orders o ...</td></tr>
+</table>
+
+<a class="awr" name="completesqltext"></a>
+<h3 class="awr">Complete List of SQL Text</h3>
+<table border="0" class="tdiff" summary="This table displays the complete list of sql text">
+<tr><th class="awrbg">SQL Id</th><th class="awrbg">SQL Text</th></tr>
+<tr><td>3m6xnnx7z3wz5</td><td>UPDATE billing_charges SET amount = c.amount * v_rate, status = 'APPLIED' WHERE charge_id = c.charge_id</td></tr>
+<tr><td>28x8hacg9n8jw</td><td>INSERT INTO billing_run_summary (run_id, total_amount, charge_count) SELECT run_id, SUM(amount), COUNT(*) FROM billing_charges WHERE run_id = :b1 GROUP BY run_id</td></tr>
+<tr><td>9uxbtqnvv1rfz</td><td>SELECT o.order_id, c.name FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE o.created_on &gt;= :1 AND o.status = 'OPEN' AND c.email = 'jane.doe@example.com' ORDER BY o.created_on DESC</td></tr>
+<tr><td>2b064ybzkwf1y</td><td>select /*+ rule */ o.name, o.type# from obj$ o where o.owner# = :1</td></tr>
+</table>
+
+<a class="awr" name="instact"></a>
+<h3 class="awr">Instance Activity Statistics</h3>
+<table border="0" class="tdiff" summary="This table displays instance activity statistics">
+<tr><th class="awrbg">Statistic</th><th class="awrbg">Total</th><th class="awrbg">per Second</th><th class="awrbg">per Trans</th></tr>
+<tr><td>user commits</td><td>486,190</td><td>134.9</td><td>1.0</td></tr>
+<tr><td>user rollbacks</td><td>1,442</td><td>0.4</td><td>0.0</td></tr>
+<tr><td>execute count</td><td>10,598,204</td><td>2,940.7</td><td>21.8</td></tr>
+<tr><td>session logical reads</td><td>1,488,204,110</td><td>412,880.5</td><td>3,055.1</td></tr>
+<tr><td>parse count (hard)</td><td>221,244</td><td>61.4</td><td>0.5</td></tr>
+</table>
+
+<a class="awr" name="segrowlock"></a>
+<h3 class="awr">Segments by Row Lock Waits</h3>
+<table border="0" class="tdiff" summary="This table displays segments by row lock waits">
+<tr><th class="awrbg">Owner</th><th class="awrbg">Tablespace Name</th><th class="awrbg">Object Name</th><th class="awrbg">Subobject Name</th><th class="awrbg">Obj. Type</th><th class="awrbg">Row Lock Waits</th><th class="awrbg">% of Capture</th></tr>
+<tr><td>BILLING</td><td>BILL_DATA</td><td>BILLING_CHARGES</td><td>&nbsp;</td><td>TABLE</td><td>38,204</td><td>62.40</td></tr>
+<tr><td>BILLING</td><td>BILL_IDX</td><td>PK_BILLING_CHARGES</td><td>&nbsp;</td><td>INDEX</td><td>9,118</td><td>14.90</td></tr>
+</table>
+
+<a class="awr" name="segbuffbusy"></a>
+<h3 class="awr">Segments by Buffer Busy Waits</h3>
+<table border="0" class="tdiff" summary="This table displays segments by buffer busy waits">
+<tr><th class="awrbg">Owner</th><th class="awrbg">Tablespace Name</th><th class="awrbg">Object Name</th><th class="awrbg">Subobject Name</th><th class="awrbg">Obj. Type</th><th class="awrbg">Buffer Busy Waits</th><th class="awrbg">% of Capture</th></tr>
+<tr><td>BILLING</td><td>BILL_IDX</td><td>PK_BILLING_CHARGES</td><td>&nbsp;</td><td>INDEX</td><td>142,880</td><td>70.10</td></tr>
+</table>
+
+<a class="awr" name="pgaadvisory"></a>
+<h3 class="awr">PGA Memory Advisory</h3>
+<table border="0" class="tdiff" summary="This table displays pga memory advisory">
+<tr><th class="awrbg">PGA Target Est (MB)</th><th class="awrbg">Size Factr</th><th class="awrbg">W/A MB Processed</th><th class="awrbg">Estd Extra W/A MB Read/ Written to Disk</th><th class="awrbg">Estd PGA Cache Hit %</th><th class="awrbg">Estd Time</th></tr>
+<tr><td>2,048</td><td>0.50</td><td>418,204.1</td><td>18,220.4</td><td>95.0</td><td>13,104</td></tr>
+<tr><td>4,096</td><td>1.00</td><td>418,204.1</td><td>12,004.2</td><td>97.0</td><td>12,882</td></tr>
+<tr><td>8,192</td><td>2.00</td><td>418,204.1</td><td>11,880.0</td><td>97.0</td><td>12,801</td></tr>
+<tr><td>16,384</td><td>4.00</td><td>418,204.1</td><td>11,844.1</td><td>97.0</td><td>12,790</td></tr>
+</table>
+
+<a class="awr" name="initparams"></a>
+<h3 class="awr">init.ora Parameters</h3>
+<table border="0" class="tdiff" summary="This table displays initialization parameters">
+<tr><th class="awrbg">Parameter Name</th><th class="awrbg">Begin value</th><th class="awrbg">End value (if different)</th></tr>
+<tr><td>db_block_size</td><td>8192</td><td>&nbsp;</td></tr>
+<tr><td>optimizer_index_cost_adj</td><td>100</td><td>10</td></tr>
+<tr><td>pga_aggregate_target</td><td>4294967296</td><td>&nbsp;</td></tr>
+<tr><td>sga_target</td><td>34359738368</td><td>&nbsp;</td></tr>
+</table>
+
+<p>End of Report</p>
+</body></html>

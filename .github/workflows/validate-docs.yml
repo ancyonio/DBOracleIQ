@@ -1,0 +1,63 @@
+name: Validate Docs
+
+on:
+  push:
+    paths:
+      - "**/*.md"
+      - ".github/prompts/**"
+      - ".github/agents/**"
+      - ".github/skills/**"
+      - ".claude/**"
+      - "scripts/validate-*.sh"
+      - "scripts/sync-copilot-assets.sh"
+      - ".github/workflows/validate-docs.yml"
+  pull_request:
+    paths:
+      - "**/*.md"
+      - ".github/prompts/**"
+      - ".github/agents/**"
+      - ".github/skills/**"
+      - ".claude/**"
+      - "scripts/validate-*.sh"
+      - "scripts/sync-copilot-assets.sh"
+      - ".github/workflows/validate-docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prompt-frontmatter:
+    name: Prompt frontmatter + structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate prompt frontmatter
+        run: bash scripts/validate-prompt-frontmatter.sh
+      - name: Validate prompt structure
+        run: bash scripts/validate-prompt-structure.sh
+      - name: Validate skills and agents
+        # Skills and agents previously had no contract, so a malformed one sat
+        # in the repo looking authoritative and was never loaded.
+        run: bash scripts/validate-skills-and-agents.sh
+
+      - name: Copilot catalogue is in sync with .claude/
+        # .github/agents/ and .github/skills/ are generated from .claude/. If
+        # they drift, a Copilot user and a Claude user get different advice
+        # from the same named agent — worse than having no agent at all.
+        run: bash scripts/sync-copilot-assets.sh --check
+
+  link-check:
+    name: Broken links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --include-fragments
+            --exclude-mail
+            "**/*.md"
+          fail: true

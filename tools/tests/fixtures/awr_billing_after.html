@@ -1,0 +1,83 @@
+<html><head><title>AWR Report for DB: BILLPRD</title></head><body class="awr">
+<h1 class="awr">WORKLOAD REPOSITORY report for</h1>
+
+<table border="0" class="tdiff" summary="This table displays database instance information">
+<tr><th>DB Name</th><th>DB Id</th><th>Instance</th><th>Inst Num</th><th>Startup Time</th><th>Release</th><th>RAC</th><th>Edition</th></tr>
+<tr><td>BILLPRD</td><td>1928374655</td><td>billprd1</td><td>1</td><td>08-Aug-26 02:14</td><td>19.0.0.0.0</td><td>NO</td><td>EE</td></tr>
+</table>
+
+<table border="0" class="tdiff" summary="This table displays host information">
+<tr><th>Host Name</th><th>Platform</th><th>CPUs</th><th>Cores</th><th>Sockets</th><th>Memory (GB)</th></tr>
+<tr><td>ora-prod-db01.corp.example.com</td><td>Linux x86 64-bit</td><td>16</td><td>8</td><td>2</td><td>256.00</td></tr>
+</table>
+
+<table border="0" class="tdiff" summary="This table displays snapshot information">
+<tr><th>&nbsp;</th><th>Snap Id</th><th>Snap Time</th><th>Sessions</th><th>Cursors/Session</th></tr>
+<tr><td>Begin Snap:</td><td>48360</td><td>17-Aug-26 09:00:09</td><td>145</td><td>3.3</td></tr>
+<tr><td>End Snap:</td><td>48361</td><td>17-Aug-26 10:00:12</td><td>149</td><td>3.3</td></tr>
+<tr><td>Elapsed:</td><td>60.05 (mins)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>DB Time:</td><td>301.40 (mins)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<a class="awr" name="loadprofile"></a><h3 class="awr">Load Profile</h3>
+<table border="0" class="tdiff" summary="This table displays load profile">
+<tr><th>&nbsp;</th><th>Per Second</th><th>Per Transaction</th><th>Per Exec</th><th>Per Call</th></tr>
+<tr><td>DB Time(s):</td><td>5.0</td><td>0.0</td><td>0.00</td><td>0.00</td></tr>
+<tr><td>DB CPU(s):</td><td>1.9</td><td>0.0</td><td>0.00</td><td>0.00</td></tr>
+<tr><td>Logical read (blocks):</td><td>988,204.7</td><td>7,120.4</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>User calls:</td><td>1,240.1</td><td>9.0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>Executes (SQL):</td><td>3,004.2</td><td>21.9</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>Transactions:</td><td>137.0</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<a class="awr" name="top-events-fg"></a><h3 class="awr">Top 10 Foreground Events by Total Wait Time</h3>
+<table border="0" class="tdiff" summary="This table displays top 10 foreground wait events by total wait time">
+<tr><th>Event</th><th>Waits</th><th>Total Wait Time (sec)</th><th>Avg Wait</th><th>% DB time</th><th>Wait Class</th></tr>
+<tr><td>db file sequential read</td><td>9,884,220</td><td>9,447.7</td><td>0.96ms</td><td>52.2</td><td>User I/O</td></tr>
+<tr><td>DB CPU</td><td>&nbsp;</td><td>6,834.2</td><td>&nbsp;</td><td>37.8</td><td>&nbsp;</td></tr>
+<tr><td>log file sync</td><td>493,102</td><td>1,102.6</td><td>2.24ms</td><td>6.1</td><td>Commit</td></tr>
+<tr><td>SQL*Net message from client</td><td>4,401,221</td><td>181,004.2</td><td>41.13ms</td><td>1000.5</td><td>Idle</td></tr>
+</table>
+
+<a class="awr" name="timemodel"></a><h3 class="awr">Time Model Statistics</h3>
+<table border="0" class="tdiff" summary="This table displays time model statistics">
+<tr><th>Statistic Name</th><th>Time (s)</th><th>% of DB Time</th></tr>
+<tr><td>sql execute elapsed time</td><td>17,204.10</td><td>95.12</td></tr>
+<tr><td>PL/SQL execution elapsed time</td><td>2,880.44</td><td>15.93</td></tr>
+<tr><td>DB CPU</td><td>6,834.21</td><td>37.79</td></tr>
+<tr><td>parse time elapsed</td><td>210.14</td><td>1.16</td></tr>
+<tr><td>hard parse elapsed time</td><td>144.02</td><td>0.80</td></tr>
+</table>
+
+<a class="awr" name="sqlelapsed"></a><h3 class="awr">SQL ordered by Elapsed Time</h3>
+<table border="0" class="tdiff" summary="This table displays top sql by elapsed time">
+<tr><th>Elapsed Time (s)</th><th>Executions</th><th>Elapsed Time per Exec (s)</th><th>%Total</th><th>%CPU</th><th>%IO</th><th>SQL Id</th><th>Plan Hash</th><th>SQL Module</th><th>SQL Text</th></tr>
+<tr><td>9,884.20</td><td>1,244</td><td>7.9455</td><td>54.66</td><td>28.10</td><td>61.40</td><td>9uxbtqnvv1rfz</td><td>884120397</td><td>JDBC Thin Client</td><td>SELECT o.order_id, c.name FROM orders o ...</td></tr>
+<tr><td>1,102.40</td><td>489,110</td><td>0.0023</td><td>6.10</td><td>18.10</td><td>9.40</td><td>3m6xnnx7z3wz5</td><td>2841159993</td><td>BILLING_BATCH</td><td>UPDATE billing_charges SET amount = ...</td></tr>
+<tr><td>1,201.60</td><td>13</td><td>92.4308</td><td>6.64</td><td>44.20</td><td>38.10</td><td>28x8hacg9n8jw</td><td>1104882201</td><td>BILLING_BATCH</td><td>INSERT INTO billing_run_summary ...</td></tr>
+</table>
+
+<a class="awr" name="sqlgets"></a><h3 class="awr">SQL ordered by Gets</h3>
+<table border="0" class="tdiff" summary="This table displays top sql by buffer gets">
+<tr><th>Buffer Gets</th><th>Executions</th><th>Gets per Exec</th><th>%Total</th><th>Elapsed Time (s)</th><th>%CPU</th><th>%IO</th><th>SQL Id</th></tr>
+<tr><td>1,988,204,110</td><td>1,244</td><td>1,598,235.6</td><td>56.10</td><td>9,884.20</td><td>28.10</td><td>61.40</td><td>9uxbtqnvv1rfz</td></tr>
+</table>
+
+<a class="awr" name="completesqltext"></a><h3 class="awr">Complete List of SQL Text</h3>
+<table border="0" class="tdiff" summary="This table displays the complete list of sql text">
+<tr><th>SQL Id</th><th>SQL Text</th></tr>
+<tr><td>9uxbtqnvv1rfz</td><td>SELECT o.order_id, c.name FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE o.created_on &gt;= :1 AND o.status = 'OPEN' ORDER BY o.created_on DESC</td></tr>
+<tr><td>3m6xnnx7z3wz5</td><td>UPDATE billing_charges SET amount = c.amount * v_rate, status = 'APPLIED' WHERE charge_id = c.charge_id</td></tr>
+</table>
+
+<a class="awr" name="initparams"></a><h3 class="awr">init.ora Parameters</h3>
+<table border="0" class="tdiff" summary="This table displays initialization parameters">
+<tr><th>Parameter Name</th><th>Begin value</th><th>End value (if different)</th></tr>
+<tr><td>db_block_size</td><td>8192</td><td>&nbsp;</td></tr>
+<tr><td>optimizer_index_cost_adj</td><td>10</td><td>&nbsp;</td></tr>
+<tr><td>pga_aggregate_target</td><td>4294967296</td><td>&nbsp;</td></tr>
+<tr><td>sga_target</td><td>34359738368</td><td>&nbsp;</td></tr>
+</table>
+
+<p>End of Report</p>
+</body></html>

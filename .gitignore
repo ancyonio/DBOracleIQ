@@ -1,0 +1,10 @@
+# Tool caches / telemetry — regenerated locally, not source
+.tokengraph/
+.context/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+
+# Sample test data
+sample/

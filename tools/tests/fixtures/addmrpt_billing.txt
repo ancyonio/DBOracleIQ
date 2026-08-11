@@ -1,0 +1,74 @@
+          ADDM Report for Task 'ADDM:1928374655_1_48121'
+          ----------------------------------------------
+
+Analysis Period
+---------------
+AWR snapshot range from 48120 to 48121.
+Time period starts at 10-AUG-26 09.00.11 AM
+Time period ends at 10-AUG-26 10.00.14 AM
+
+Analysis Target
+---------------
+Database 'BILLPRD' with DB ID 1928374655.
+Database version 19.0.0.0.0.
+ADDM performed an analysis of instance billprd1, numbered 1 and hosted at
+ora-prod-db01.
+
+Activity During the Analysis Period
+-----------------------------------
+Total database time was 12882 seconds.
+The average number of active sessions was 3.58.
+
+Summary of Findings
+-------------------
+   Description                     Active Sessions      Recommendations
+                                   Percent of Activity
+   ------------------------------  -------------------  ---------------
+1  Commits and Rollbacks           1.47 | 41.2                        2
+2  Top SQL Statements              0.96 | 26.8                        1
+3  Undersized Buffer Cache         0.31 |  8.7                        1
+
+
+          Findings and Recommendations
+          ----------------------------
+
+FINDING 1: 41.2% impact (5308 seconds)
+--------------------------------------
+Waits on event "log file sync" while performing COMMIT and ROLLBACK operations
+were consuming significant database time.
+
+   RECOMMENDATION 1: Application Analysis, 41.2% benefit (5308 seconds)
+      ACTION: Investigate application logic for possible reduction in the
+         number of COMMIT operations by increasing the size of transactions.
+      RATIONALE: The application was performing 486190 transactions per hour
+         with an average redo size of 4812004 bytes per second.
+
+   RECOMMENDATION 2: Host Configuration, 8.1% benefit (1044 seconds)
+      ACTION: Investigate the possibility of improving the performance of I/O
+         to the online redo log files.
+
+FINDING 2: 26.8% impact (3452 seconds)
+--------------------------------------
+SQL statements consuming significant database time were found. The statement
+with SQL_ID 3m6xnnx7z3wz5 was executed 486204 times.
+
+   RECOMMENDATION 1: SQL Tuning, 26.8% benefit (3452 seconds)
+      ACTION: Run SQL Tuning Advisor on the SQL statement with SQL_ID
+         3m6xnnx7z3wz5.
+      RATIONALE: The SQL spent 82% of its database time on CPU, I/O and
+         cluster waits.
+
+FINDING 3: 8.7% impact (1121 seconds)
+-------------------------------------
+The buffer cache was undersized causing significant additional read I/O.
+
+   RECOMMENDATION 1: Database Configuration, 8.7% benefit (1121 seconds)
+      ACTION: Increase SGA target size by increasing the value of parameter
+         "sga_target" by 4096 M.
+
+          Additional Information
+          ----------------------
+
+Miscellaneous Information
+-------------------------
+Wait class "Concurrency" was consuming significant database time.

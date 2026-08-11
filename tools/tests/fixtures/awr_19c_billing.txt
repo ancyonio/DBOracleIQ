@@ -1,0 +1,85 @@
+WORKLOAD REPOSITORY report for
+
+DB Name         DB Id      Instance     Inst Num Startup Time    Release     RAC
+------------ ----------- ------------ -------- --------------- ----------- ---
+BILLPRD       1928374655 billprd1            1 08-Aug-26 02:14 19.0.0.0.0  NO
+
+Host Name        Platform                         CPUs Cores Sockets Memory(GB)
+---------------- -------------------------------- ---- ----- ------- ----------
+ora-prod-db01    Linux x86 64-bit                    16     8       2     256.00
+
+              Snap Id      Snap Time      Sessions Curs/Sess
+            --------- ------------------- -------- ---------
+Begin Snap:     48120 10-Aug-26 09:00:11       142       3.2
+  End Snap:     48121 10-Aug-26 10:00:14       151       3.4
+   Elapsed:               60.05 (mins)
+   DB Time:              214.71 (mins)
+
+Load Profile                    Per Second   Per Transaction  Per Exec  Per Call
+~~~~~~~~~~~~~~~            ---------------   --------------- --------- ---------
+             DB Time(s):               3.6               0.0      0.00      0.00
+              DB CPU(s):               0.8               0.0      0.00      0.00
+      Redo size (bytes):       4,812,004.1          35,610.2
+  Logical read (blocks):         412,880.5           3,055.1
+             User calls:           1,204.8               8.9
+           Parses (SQL):             412.2               3.1
+      Hard parses (SQL):              61.4               0.5
+          Executes (SQL):          2,940.7              21.8
+           Transactions:             135.1
+----------------------------------------------------------------------------
+
+Instance Efficiency Percentages (Target 100%)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            Buffer Nowait %:   99.87       Redo NoWait %:  100.00
+            Buffer  Hit   %:   87.62    In-memory Sort %:  100.00
+            Library Hit   %:   96.11        Soft Parse %:   85.10
+----------------------------------------------------------------------------
+
+Top 10 Foreground Events by Total Wait Time
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                       Total Wait       Avg   % DB Wait
+Event                            Waits Time (sec)      Wait   time Class
+------------------------------- ------ ----------- --------- ------ --------
+log file sync                   486190      5307.6     10.92   41.2 Commit
+DB CPU                               0      2834.2      0.00   22.0 CPU
+db file sequential read        1884220      2447.7      1.30   19.0 User I/O
+buffer busy waits               204118       850.3      4.17    6.6 Concurrency
+SQL*Net message from client    4338921    184772.4     42.59 1434.4 Idle
+----------------------------------------------------------------------------
+
+Time Model Statistics
+~~~~~~~~~~~~~~~~~~~~~
+Statistic Name                                       Time (s) % of DB Time
+------------------------------------------ ------------------ ------------
+sql execute elapsed time                             11884.20        92.25
+PL/SQL execution elapsed time                         4102.66        31.85
+DB CPU                                                2834.21        22.00
+parse time elapsed                                     944.10         7.33
+hard parse elapsed time                                812.44         6.31
+----------------------------------------------------------------------------
+
+SQL ordered by Elapsed Time
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Elapsed                  Elapsed Time
+   Time (s)   Executions     per Exec (s)  %Total   %CPU    %IO    SQL Id
+---------- ------------ ---------------- ------- ------ ------ -------------
+   3452.10       486204           0.0071   26.80  18.10   9.40 3m6xnnx7z3wz5
+   1184.60           12          98.7167    9.20  44.20  38.10 28x8hacg9n8jw
+    695.40         1240           0.5608    5.40  62.00  11.20 9uxbtqnvv1rfz
+----------------------------------------------------------------------------
+
+Complete List of SQL Text
+~~~~~~~~~~~~~~~~~~~~~~~~~
+3m6xnnx7z3wz5
+UPDATE billing_charges SET amount = c.amount * v_rate, status = 'APPLIED'
+WHERE charge_id = c.charge_id
+28x8hacg9n8jw
+INSERT INTO billing_run_summary (run_id, total_amount, charge_count)
+SELECT run_id, SUM(amount), COUNT(*) FROM billing_charges
+WHERE run_id = :b1 GROUP BY run_id
+9uxbtqnvv1rfz
+SELECT o.order_id, c.name FROM orders o JOIN customers c
+ON c.customer_id = o.customer_id WHERE o.status = 'OPEN'
+--------------------------------------------------------------------
+
+End of Report

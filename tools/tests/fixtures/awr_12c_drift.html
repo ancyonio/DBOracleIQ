@@ -1,0 +1,93 @@
+<html><head><title>AWR Report for DB: LEGPRD</title></head><body class="awr">
+<h1 class="awr">WORKLOAD REPOSITORY report for</h1>
+
+<!--
+  12c-era AWR. Structurally the same report, textually different in every way
+  that a naive parser would break on:
+    * "Top 5 Timed Foreground Events" not "Top 10 Foreground Events by Total Wait Time"
+    * "Time(s)" not "Total Wait Time (sec)"      * "Avg wait (ms)" not "Avg Wait"
+    * "% DB time" carried as "% Total Call Time"  * "Elap per Exec (s)" not "Elapsed Time per Exec (s)"
+    * label/value-pair Instance Efficiency layout rather than header/row
+    * different anchor names throughout
+  If the parser matches on anchors, fixed column indexes or exact header
+  strings, this fixture fails. That is the point of it.
+-->
+
+<table border="0" class="tdiff" summary="This table displays database instance information">
+<tr><th>DB Name</th><th>DB Id</th><th>Instance</th><th>Inst num</th><th>Startup Time</th><th>Release</th><th>RAC</th></tr>
+<tr><td>LEGPRD</td><td>884120397</td><td>legprd</td><td>1</td><td>02-Aug-26 21:40</td><td>12.1.0.2.0</td><td>NO</td></tr>
+</table>
+
+<table border="0" class="tdiff" summary="This table displays host information">
+<tr><th>Host Name</th><th>Platform</th><th>CPUs</th><th>Cores</th><th>Sockets</th><th>Memory (GB)</th></tr>
+<tr><td>legacy-db-a</td><td>Linux x86 64-bit</td><td>8</td><td>4</td><td>1</td><td>64.00</td></tr>
+</table>
+
+<table border="0" class="tdiff" summary="This table displays snapshot information">
+<tr><th>&nbsp;</th><th>Snap Id</th><th>Snap Time</th><th>Sessions</th><th>Cursors/Session</th></tr>
+<tr><td>Begin Snap:</td><td>3301</td><td>12-Aug-26 13:00:04</td><td>64</td><td>2.1</td></tr>
+<tr><td>End Snap:</td><td>3302</td><td>12-Aug-26 14:00:09</td><td>71</td><td>2.3</td></tr>
+<tr><td>Elapsed:</td><td>60.08 (mins)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>DB Time:</td><td>140.25 (mins)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<a class="awr" name="7181"></a>
+<h3 class="awr">Load Profile</h3>
+<table border="0" class="tdiff" summary="This table displays load profile">
+<tr><th>&nbsp;</th><th>Per Second</th><th>Per Transaction</th><th>Per Exec</th><th>Per Call</th></tr>
+<tr><td>DB Time(s):</td><td>2.3</td><td>0.1</td><td>0.00</td><td>0.00</td></tr>
+<tr><td>DB CPU(s):</td><td>1.7</td><td>0.1</td><td>0.00</td><td>0.00</td></tr>
+<tr><td>Logical reads:</td><td>288,104.2</td><td>9,120.4</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>User calls:</td><td>402.1</td><td>12.7</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>Executes (SQL):</td><td>1,204.6</td><td>38.1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>Transactions:</td><td>31.6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<a class="awr" name="7182"></a>
+<h3 class="awr">Instance Efficiency Percentages (Target 100%)</h3>
+<table border="0" class="tdiff" summary="This table displays instance efficiency percentages">
+<tr><td>Buffer Nowait %:</td><td>99.98</td><td>Redo NoWait %:</td><td>100.00</td></tr>
+<tr><td>Buffer Hit %:</td><td>94.20</td><td>In-memory Sort %:</td><td>100.00</td></tr>
+<tr><td>Library Hit %:</td><td>99.01</td><td>Soft Parse %:</td><td>98.80</td></tr>
+</table>
+
+<a class="awr" name="7183"></a>
+<h3 class="awr">Top 5 Timed Foreground Events</h3>
+<table border="0" class="tdiff" summary="This table displays top 5 timed foreground events">
+<tr><th>Event</th><th>Waits</th><th>Time(s)</th><th>Avg wait (ms)</th><th>% Total Call Time</th><th>Wait Class</th></tr>
+<tr><td>db file sequential read</td><td>3,204,118</td><td>4,102.5</td><td>1.28</td><td>48.8</td><td>User I/O</td></tr>
+<tr><td>DB CPU</td><td>&nbsp;</td><td>2,884.1</td><td>&nbsp;</td><td>34.3</td><td>&nbsp;</td></tr>
+<tr><td>direct path read temp</td><td>184,220</td><td>901.4</td><td>4.89</td><td>10.7</td><td>User I/O</td></tr>
+<tr><td>log file sync</td><td>113,884</td><td>212.6</td><td>1.87</td><td>2.5</td><td>Commit</td></tr>
+<tr><td>SQL*Net message from client</td><td>1,204,118</td><td>88,204.1</td><td>73.25</td><td>1048.3</td><td>Idle</td></tr>
+</table>
+
+<a class="awr" name="7190"></a>
+<h3 class="awr">Time Model Statistics</h3>
+<table border="0" class="tdiff" summary="This table displays time model statistics">
+<tr><th>Statistic Name</th><th>Time (s)</th><th>% of DB Time</th></tr>
+<tr><td>sql execute elapsed time</td><td>8,102.44</td><td>96.30</td></tr>
+<tr><td>DB CPU</td><td>2,884.10</td><td>34.28</td></tr>
+<tr><td>PL/SQL execution elapsed time</td><td>402.11</td><td>4.78</td></tr>
+<tr><td>parse time elapsed</td><td>60.22</td><td>0.72</td></tr>
+<tr><td>hard parse elapsed time</td><td>28.04</td><td>0.33</td></tr>
+</table>
+
+<a class="awr" name="7220"></a>
+<h3 class="awr">SQL ordered by Elapsed Time</h3>
+<table border="0" class="tdiff" summary="This table displays top sql by elapsed time">
+<tr><th>Elapsed Time (s)</th><th>Executions</th><th>Elap per Exec (s)</th><th>% Total DB Time</th><th>SQL Id</th><th>SQL Module</th><th>SQL Text</th></tr>
+<tr><td>4,204.10</td><td>842</td><td>4.99</td><td>50.00</td><td>7bxc9fqp1lm2v</td><td>REPORTS</td><td>SELECT /* rpt */ ...</td></tr>
+<tr><td>1,102.60</td><td>18,204</td><td>0.06</td><td>13.11</td><td>c8mrf2yq1nk4x</td><td>OLTP_APP</td><td>UPDATE positions SET ...</td></tr>
+</table>
+
+<a class="awr" name="7250"></a>
+<h3 class="awr">Complete List of SQL Text</h3>
+<table border="0" class="tdiff" summary="This table displays the complete list of sql text">
+<tr><th>SQL Id</th><th>SQL Text</th></tr>
+<tr><td>7bxc9fqp1lm2v</td><td>SELECT /* rpt */ p.book_id, SUM(p.value) FROM positions p WHERE p.as_of &gt;= :1 GROUP BY p.book_id</td></tr>
+<tr><td>c8mrf2yq1nk4x</td><td>UPDATE positions SET value = :1 WHERE position_id = :2</td></tr>
+</table>
+
+<p>End of Report</p>
+</body></html>
