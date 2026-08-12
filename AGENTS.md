@@ -3197,6 +3197,3 @@ the application schema and its utPLSQL corpus are in [`sql/app/`](sql/app/) and
 
 ---
 
-*Last Updated: Jul 2026*
-*Version: 2.0.0*  
-*Maintained by: @Vivek Bhardwaj*

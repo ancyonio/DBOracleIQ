@@ -514,7 +514,3 @@ how a "parsed" number quietly becomes a guessed one.
 **Open work** is tracked in this repository's GitHub issues.
 
 ---
-
-*Last Updated: Aug 2026*
-*Version: 3.1.0*  
-*Maintained by: @Vivek Bhardwaj*
