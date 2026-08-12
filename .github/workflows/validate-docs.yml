@@ -67,6 +67,6 @@ jobs:
           args: >-
             --no-progress
             --include-fragments
-            --exclude-mail
+            --include-mail=false
             "**/*.md"
           fail: true
