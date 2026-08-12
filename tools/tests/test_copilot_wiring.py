@@ -216,6 +216,24 @@ def test_copilot_entry_point_advertises_agents_and_skills():
     assert "oracle_diag" in text, "the evidence toolchain must be the default path"
 
 
+def test_line_endings_are_pinned_for_the_linux_ci_runner():
+    """A CRLF checkout breaks every CI validation job.
+
+    The repository is authored on Windows, where `core.autocrlf=true` is the
+    common default, and runs on ubuntu-latest. bash refuses a script with CRLF
+    line endings — `$'\\r': command not found` on line 1 — so all four
+    validation scripts fail before they check anything, and the sync gate
+    reports spurious drift. `.gitattributes` is the only durable fix; asserting
+    the file's *content* rather than the working tree's line endings keeps this
+    test meaningful on a machine that has not yet renormalised.
+    """
+    attrs = REPO_ROOT / ".gitattributes"
+    assert attrs.is_file(), "no .gitattributes — a Windows checkout will ship CRLF to Linux CI"
+    text = attrs.read_text(encoding="utf-8")
+    for pattern in ("* text=auto eol=lf", "*.sh", "*.sql", "*.py", "*.md"):
+        assert pattern in text, f".gitattributes does not pin line endings for {pattern}"
+
+
 def test_agents_md_no_longer_claims_copilot_lacks_agents_or_skills():
     """This claim was true once and is now false.
 

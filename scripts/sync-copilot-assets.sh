@@ -156,10 +156,14 @@ if [ "$CHECK_ONLY" -eq 1 ]; then
       fail=1
       continue
     fi
-    if ! diff -ru "$committed" "$generated" >/dev/null 2>&1; then
+    # --strip-trailing-cr: on a Windows checkout with core.autocrlf=true the
+    # committed copies arrive as CRLF while this script writes LF. That is a
+    # line-ending difference, not drift, and failing on it would train people
+    # to ignore this gate.
+    if ! diff -ru --strip-trailing-cr "$committed" "$generated" >/dev/null 2>&1; then
       echo "::error::$committed is out of date with its .claude/ source."
       echo "::error::Run: bash scripts/sync-copilot-assets.sh"
-      diff -ru "$committed" "$generated" | head -40
+      diff -ru --strip-trailing-cr "$committed" "$generated" | head -40
       fail=1
     fi
   done

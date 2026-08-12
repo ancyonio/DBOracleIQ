@@ -1,0 +1,40 @@
+# Line-ending policy.
+#
+# This repository is authored on Windows and executed on ubuntu-latest in CI.
+# With the common Windows default `core.autocrlf=true`, git checks every file
+# out with CRLF — which silently breaks the build in two places:
+#
+#   1. bash on Linux refuses a script with CRLF line endings:
+#      "$'\r': command not found" on the first line of every CI validation job.
+#   2. `sync-copilot-assets.sh --check` compares generated output (LF) against
+#      the checked-out copies (CRLF) and reports a spurious drift failure.
+#
+# Forcing LF in the repository and on checkout removes both. Windows editors
+# have handled LF for years; the shell and the diff have not.
+
+* text=auto eol=lf
+
+# Executables and anything a POSIX shell parses: LF is not negotiable.
+*.sh        text eol=lf
+*.py        text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+
+# Oracle sources are read by sqlplus on Linux containers in CI.
+*.sql       text eol=lf
+*.pks       text eol=lf
+*.pkb       text eol=lf
+*.prc       text eol=lf
+*.fnc       text eol=lf
+*.trg       text eol=lf
+*.typ       text eol=lf
+
+# Markdown carries the instructions, prompts, skills and agents both runtimes
+# load, and the generated Copilot copies are diffed byte for byte against them.
+*.md        text eol=lf
+*.json      text eol=lf
+
+# Diagnostics fixtures are parsed with exact column offsets in places — never
+# let git rewrite them.
+tools/tests/fixtures/**  -text
+*.html      -text

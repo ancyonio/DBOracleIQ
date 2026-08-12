@@ -44,7 +44,7 @@ performance findings come from parsed evidence rather than model recall.
 └── docs/
     ├── copilot-playbook.md          # How-to guide
     ├── parser-conformance.md        # Validating the AWR parser against your own reports
-    └── enterprise-readiness-assessment.md   # Readiness review against ValidationPrompt.md
+    └── TODO.md                      # Open work: blocking items, verification, enhancements
 ```
 
 ## How the two tools share configuration
