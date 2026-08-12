@@ -8,8 +8,7 @@ on:
       - ".github/agents/**"
       - ".github/skills/**"
       - ".claude/**"
-      - "scripts/validate-*.sh"
-      - "scripts/sync-copilot-assets.sh"
+      - "scripts/**"
       - ".github/workflows/validate-docs.yml"
   pull_request:
     paths:
@@ -18,8 +17,7 @@ on:
       - ".github/agents/**"
       - ".github/skills/**"
       - ".claude/**"
-      - "scripts/validate-*.sh"
-      - "scripts/sync-copilot-assets.sh"
+      - "scripts/**"
       - ".github/workflows/validate-docs.yml"
   workflow_dispatch:
 
@@ -28,10 +26,15 @@ permissions:
 
 jobs:
   prompt-frontmatter:
-    name: Prompt frontmatter + structure
+    name: Asset contracts + generated-file sync
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        # sync_catalogues.py is stdlib-only, but pinning the interpreter beats
+        # relying on whatever `python` happens to resolve to on the runner.
+        with:
+          python-version: "3.12"
       - name: Validate prompt frontmatter
         run: bash scripts/validate-prompt-frontmatter.sh
       - name: Validate prompt structure
@@ -46,6 +49,12 @@ jobs:
         # they drift, a Copilot user and a Claude user get different advice
         # from the same named agent — worse than having no agent at all.
         run: bash scripts/sync-copilot-assets.sh --check
+
+      - name: Catalogue tables match the assets on disk
+        # The prompt/skill/agent tables in README.md and AGENTS.md are generated
+        # from the asset frontmatter. Hand-maintained, they drifted the moment
+        # someone added an asset and edited only one of the two files.
+        run: python scripts/sync_catalogues.py --check
 
   link-check:
     name: Broken links

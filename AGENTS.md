@@ -2949,33 +2949,37 @@ are labelled `Requires runtime validation.`
 
 Use these specialized prompts (located in `.github/prompts/`) to activate specific expert personas and workflows.
 
-| Task Category | Prompt File | Persona | Key Capabilities |
-|---------------|-------------|---------|------------------|
-| **Stored Procedures** | `stored-procedure-development.prompt.md` | Senior DB Developer | CRUD logic, Locking, Audit logging, Output params |
-| **Functions** | `function-development.prompt.md` | PL/SQL Architect | Deterministic logic, Result Cache, Pipelined functions |
-| **Triggers** | `trigger-development.prompt.md` | Senior DB Developer | Compound triggers, Audit logic, Mutating table handling |
-| **Materialized Views** | `materialized-view-optimization.prompt.md` | Performance Expert | MV Tuning, Fast Refresh analysis, Indexing strategy |
-| **SQL Tuning** | `sql-query-tuning.prompt.md` | Performance Engineer | Execution plan analysis, Hint injection, Index design |
-| **PL/SQL Code Optimization** | `plsql-code-optimization.prompt.md` | Performance Engineer | Optimize level, Native compilation, Inlining, Datatypes, Profiling |
-| **Parallelism & Resources** | `parallelism-and-resource-optimization.prompt.md` | Performance Architect | Parallel query/DML, Resource Manager, PGA/SGA tuning |
-| **Monitoring & Automation** | `monitoring-and-automation.prompt.md` | Database SRE | AWR/ADDM/ASH, Alerts, SQL plan baselines, Scheduled jobs |
-| **Packages** | `package-development.prompt.md` | Lead Developer | Modular design, Public/Private scope, Type definitions |
-| **Bulk Processing** | `cursor-and-bulk-processing.prompt.md` | Backend Engineer | `BULK COLLECT`, `FORALL`, Memory management |
-| **Schema (DDL)** | `ddl-schema-management.prompt.md` | Database Architect | Tables, Views, Indexes, Constraints, Comments |
-| **Data (DML)** | `dml-data-manipulation.prompt.md` | Data Engineer | `MERGE`, Bulk Insert, `RETURNING INTO` |
-| **Security (DCL)** | `dcl-and-tcl-operations.prompt.md` | Security Admin | Role-based access, Transaction control, Least privilege |
-| **Advanced Objects** | `advanced-db-objects.prompt.md` | Database Architect | External Tables, Scheduler Jobs, Object Types |
-| **Spatial Data** | `oracle-spatial-development.prompt.md` | GIS Specialist | SDO_GEOMETRY, Spatial Indexes, Nearest Neighbor |
-| **Text Search** | `oracle-text-search.prompt.md` | Search Specialist | Context Indexes, Fuzzy Search, Tokenization |
-| **Unit Testing** | `unit-testing-and-validation.prompt.md` | QA Engineer | utPLSQL suites, Test Data, Validation |
-| **Refactoring** | `legacy-code-refactoring.prompt.md` | Architect | Modernization, Bulk conversion, Cleanup |
-| **Debugging** | `debugging-and-security.prompt.md` | Reliability Engineer | Error analysis, SQL Injection fixes, Hardening |
-| **Code Review** | `code-review.prompt.md` | Senior DB Reviewer | Checklist-driven review, severity findings, APPROVE/REQUEST-CHANGES verdict |
-| **Version Migration** | `version-migration.prompt.md` | Application DBA | Upgrade path, feature adoption, deprecation sweep, plan stability |
-| **AWR Analysis** | `awr-analysis.prompt.md` | Performance Engineer | Validity gate, DB Time ranking, SQL_ID→code correlation, evidence/confidence, licensing |
-| **ASH & Blocking** | `ash-blocking-analysis.prompt.md` | Performance Engineer | Spike isolation, blocking chains, plan-line attribution, concurrency vs efficiency |
-| **AWR Comparison** | `awr-period-comparison.prompt.md` | Application DBA | Per-execution regression detection, plan-hash changes, SPM remediation, before/after proof |
-| **Index Strategy** | `index-strategy-review.prompt.md` | Database Architect | Workload-justified indexes with selectivity, DML cost, storage and partition interaction |
+<!-- catalogue:prompts:start -->
+*Generated from the asset frontmatter by `scripts/sync_catalogues.py` — do not edit this table by hand.*
+
+| Prompt | Use it for |
+|---|---|
+| `advanced-db-objects.prompt.md` | Create advanced database objects: external tables, object types, collections, and DBMS_SCHEDULER jobs. |
+| `ash-blocking-analysis.prompt.md` | Resolve spikes, blocking chains and plan-line attribution with ASH — the detail AWR averages away. |
+| `awr-analysis.prompt.md` | Analyse an AWR report into evidence-backed findings ranked by % of DB Time, correlated to repository code, with a mandatory 'not determinable' section. |
+| `awr-period-comparison.prompt.md` | Compare a baseline and current AWR period per execution to separate a real regression from workload growth, and prove an optimisation worked. |
+| `code-review.prompt.md` | Review Oracle PL/SQL against the pre-production checklist — code quality, performance, error handling, security, and testing — and report findings by severity. |
+| `cursor-and-bulk-processing.prompt.md` | Process large datasets efficiently with BULK COLLECT, FORALL, LIMIT batching, and SAVE EXCEPTIONS. |
+| `dcl-and-tcl-operations.prompt.md` | Manage grants, roles, and privileges (DCL) plus transactions and locking (TCL): COMMIT, ROLLBACK, SAVEPOINT. |
+| `ddl-schema-management.prompt.md` | Design tables, indexes, constraints, sequences, and partitioning following naming and storage conventions. |
+| `debugging-and-security.prompt.md` | Diagnose ORA- errors, add structured logging, and harden PL/SQL against SQL injection and privilege misuse. |
+| `dml-data-manipulation.prompt.md` | Write correct, set-based, performant INSERT, UPDATE, DELETE, and MERGE statements. |
+| `function-development.prompt.md` | Create scalar, pipelined, and table functions using DETERMINISTIC, RESULT_CACHE, and PARALLEL_ENABLE correctly. |
+| `index-strategy-review.prompt.md` | Justify or reject every proposed Oracle index with workload evidence, selectivity, DML cost, storage and partition interaction — never in isolation. |
+| `legacy-code-refactoring.prompt.md` | Modernize legacy PL/SQL: row-by-row to set-based/bulk, legacy joins to ANSI, and modular redesign. |
+| `materialized-view-optimization.prompt.md` | Design and tune materialized views, MV logs, and FAST vs COMPLETE refresh strategies with EXPLAIN_MVIEW. |
+| `monitoring-and-automation.prompt.md` | Analyze AWR/ADDM/ASH, configure alerts, manage SQL plan baselines, and schedule automated health checks. |
+| `oracle-spatial-development.prompt.md` | Work with SDO_GEOMETRY, spatial indexes, and location-based queries in Oracle Spatial. |
+| `oracle-text-search.prompt.md` | Implement Oracle Text full-text search: CONTAINS queries, domain indexes, and index synchronization. |
+| `package-development.prompt.md` | Build modular PL/SQL packages with clean specs, bodies, encapsulated state, and private helpers. |
+| `parallelism-and-resource-optimization.prompt.md` | Tune parallel query and DML, Resource Manager plans, and PGA/SGA memory for throughput. |
+| `plsql-code-optimization.prompt.md` | Optimize PL/SQL: compiler optimize level, native compilation, subprogram inlining, fast datatypes, DBMS_HPROF profiling. |
+| `sql-query-tuning.prompt.md` | Diagnose slow SQL using real runtime execution plans (A-Rows, buffers, cardinality) and rewrite for efficiency. |
+| `stored-procedure-development.prompt.md` | Write transactional stored procedures with parameter validation and robust exception handling. |
+| `trigger-development.prompt.md` | Implement auditing, validation, and compound triggers safely, avoiding mutating-table pitfalls. |
+| `unit-testing-and-validation.prompt.md` | Generate utPLSQL test suites, mock data, and reconciliation/validation scripts. |
+| `version-migration.prompt.md` | Plan and generate an Oracle version upgrade path — adopt new-release features, replace deprecated constructs, and de-risk the migration (19c to 23ai and similar). |
+<!-- catalogue:prompts:end -->
 
 ## 🧠 Skill Catalogue
 
@@ -2989,24 +2993,28 @@ applies, so the right one is selected from the request rather than attached by
 hand. `.github/skills/` is generated — edit the `.claude/` copy and re-run the
 script; CI fails the build when the two drift.
 
+<!-- catalogue:skills:start -->
+*Generated from the asset frontmatter by `scripts/sync_catalogues.py` — do not edit this table by hand.*
+
 | Skill | Use it for |
 |---|---|
-| `oracle-awr-analysis` | An AWR report; "why was the DB slow"; DB Time, top waits, load profile, top SQL |
-| `oracle-ash-analysis` | "It hung"; blocking sessions; lock contention; spikes inside a healthy-looking window |
-| `oracle-awr-period-comparison` | "It was fine last week"; plan regressions; before/after proof of a change |
-| `oracle-change-risk-approval` | "Is this safe to apply"; risk class; rollback plan; who must approve |
-| `plsql-query-tuning` | Slow SQL, execution plans, indexing, sargability, hints |
-| `plsql-code-optimization` | Optimize level, native compilation, inlining, fast datatypes, `DBMS_HPROF` |
-| `plsql-bulk-processing` | `BULK COLLECT`, `FORALL`, cursor loops, batch and migration processing |
-| `plsql-parallelism-resources` | Parallel query/DML, Resource Manager, PGA/SGA |
-| `plsql-program-development` | Procedures, functions, packages, triggers to enterprise standards |
-| `plsql-schema-dml-design` | Tables, indexes, partitioning, MERGE/upserts, materialized views |
-| `plsql-legacy-refactoring` | Modernising legacy code; row-by-row → set-based; ANSI joins |
-| `plsql-debugging-security` | ORA- errors, logging, SQL-injection hardening, grants, transactions |
-| `plsql-testing-validation` | utPLSQL suites, mock data, reconciliation scripts |
-| `plsql-monitoring-automation` | Alerts, SQL plan baselines, scheduled health checks |
-| `plsql-code-review` | Pre-production checklist review with severity-ranked findings |
-| `plsql-version-migration` | Oracle upgrades: feature adoption, deprecation sweep, plan stability |
+| `oracle-ash-analysis` | Resolve what AWR averages away: short spikes, blocking chains and plan-line level attribution, using ASH (V$ACTIVE_SESSION_HISTORY / DBA_HIST_ACTIVE_SESS_HISTORY) or an ashrpt.sql report. |
+| `oracle-awr-analysis` | Turn a raw AWR report into evidence-backed, code-level Oracle findings ranked by % of DB Time. |
+| `oracle-awr-period-comparison` | Prove whether performance actually regressed by comparing a baseline and a current AWR period, normalised per execution, with PLAN_HASH_VALUE change detection. |
+| `oracle-change-risk-approval` | Classify any proposed Oracle change by risk and decide what human approval it needs before it can be applied. |
+| `plsql-bulk-processing` | Convert row-by-row ("slow-by-slow") PL/SQL into set-based and bulk operations for high-throughput data processing. |
+| `plsql-code-optimization` | Optimize the compiled and runtime behavior of Oracle PL/SQL program units — distinct from SQL statement tuning. |
+| `plsql-code-review` | Review Oracle PL/SQL against the pre-production checklist and report findings by severity. |
+| `plsql-debugging-security` | Diagnose and harden Oracle PL/SQL — structured error handling, logging, secure coding, and access/transaction control. |
+| `plsql-legacy-refactoring` | Modernize legacy Oracle PL/SQL for performance, readability, and current-version features. |
+| `plsql-monitoring-automation` | Implement proactive Oracle performance monitoring, alerting, and plan-stability automation. |
+| `plsql-parallelism-resources` | Design parallel execution and instance resource strategies for high-volume Oracle workloads. |
+| `plsql-program-development` | Build production-grade Oracle PL/SQL program units — procedures, functions, packages, and triggers — following enterprise naming, error-handling, and performance standards. |
+| `plsql-query-tuning` | Diagnose and optimize slow Oracle SQL statements to reach sub-second OLTP and efficient batch performance. |
+| `plsql-schema-dml-design` | Design performant Oracle schemas and data-manipulation logic — tables, indexes, constraints, partitioning, sequences, DML, MERGE upserts, and materialized views. |
+| `plsql-testing-validation` | Author automated tests and data validation for Oracle PL/SQL using utPLSQL and SQL assertions. |
+| `plsql-version-migration` | Plan and generate an Oracle version upgrade path — adopt new-release features, replace deprecated constructs, and de-risk the migration. |
+<!-- catalogue:skills:end -->
 
 ### Skill coverage against the review specification
 
@@ -3050,31 +3058,60 @@ Each agent has its own tool set, remit and hand-off rules;
 `oracle-review-orchestrator` sequences the others and owns the final verdict.
 Engage only the specialists a request actually needs.
 
-| Agent | Remit | Spec |
-|---|---|---|
-| `oracle-review-orchestrator` | Sequences the specialists, reconciles findings, owns the verdict | §30 |
-| `oracle-code-analyst` | Parsing, object inventory, dependency graph, blast radius, anti-pattern sweep | §6.1 |
-| `oracle-sql-tuner` | Statement-level tuning from the runtime plan | §6.2 |
-| `oracle-plsql-optimizer` | Context switching, compiler settings, collections, cursor handling | §6.3 |
-| `oracle-bulk-processing-advisor` | Set-based vs `BULK COLLECT`/`FORALL`, `LIMIT` sizing, `SAVE EXCEPTIONS` | §6.4 |
-| `oracle-index-advisor` | Index justification or rejection with selectivity, DML cost, redundancy | §6.5 |
-| `oracle-partitioning-advisor` | Partitioning justification, scheme design, pruning, local/global indexes | §6.6 |
-| `oracle-mview-advisor` | Fast vs complete refresh, MV logs, query rewrite, refresh cost | §6.7 |
-| `oracle-security-reviewer` | Injection, privileges, definer/invoker rights, sensitive data, TDE, links | §6.8, §6.11 |
-| `oracle-transaction-analyst` | Transaction boundaries, locking, deadlocks, autonomous transactions | §6.9 |
-| `oracle-error-handling-reviewer` | Swallowed errors, backtraces, autonomous logging, correlation IDs | §6.10 |
-| `oracle-diagnostics-advisor` | Instrument selection, statistics strategy, SPM, licensing boundary | §6.12 |
-| `oracle-scheduler-analyst` | `DBMS_SCHEDULER` jobs and chains, retry, monitoring, credentials | §6.13 |
-| `oracle-legacy-modernizer` | Brownfield assessment and behaviour-preserving refactoring | §6.14 |
-| `oracle-version-migration-analyst` | 11g→23ai compatibility, deprecation sweep, `COMPATIBLE` staging, plan stability | §6.15 |
-| `oracle-awr-analyst` | AWR → findings ranked by % of DB Time, correlated to code | §6.16 |
-| `oracle-ash-analyst` | Spikes, blocking chains, plan-line attribution | §6.17 |
-| `oracle-regression-analyst` | Regression vs workload growth; plan-hash changes; SPM remediation | §6.18 |
+<!-- catalogue:agents:start -->
+*Generated from the asset frontmatter by `scripts/sync_catalogues.py` — do not edit this table by hand.*
 
-The **Spec** column cites the section of `ValidationPrompt.md` each agent
-answers. `oracle-security-reviewer` deliberately covers both §6.8 (PL/SQL
-security) and §6.11 (Oracle security): the two checklists overlap almost
-entirely, and splitting them would fragment routing without adding coverage.
+| Agent | Remit |
+|---|---|
+| `oracle-review-orchestrator` | Run a full Oracle optimisation review end to end — evidence, code analysis, security, validation and a risk-classified verdict. |
+| `oracle-ash-analyst` | Resolve short spikes, blocking chains and plan-line attribution from ASH. |
+| `oracle-awr-analyst` | Analyse an AWR report into evidence-backed findings ranked by % of DB Time and correlated to repository code. |
+| `oracle-bulk-processing-advisor` | Decide whether row-by-row PL/SQL should become set-based SQL or BULK COLLECT/FORALL, size LIMIT against PGA, and design SAVE EXCEPTIONS partial-failure handling. |
+| `oracle-code-analyst` | Parse Oracle SQL/PLSQL, map object dependencies and blast radius, classify units, and detect anti-patterns before any optimisation begins. |
+| `oracle-diagnostics-advisor` | Choose the right Oracle diagnostic instrument and own statistics and plan stability — AWR vs ASH vs ADDM vs SQL Monitor vs 10046, SQL Plan Baselines, Profiles and Patches, DBMS_STATS strategy, and the Diagnostics/Tuning Pack licensing boundary. |
+| `oracle-error-handling-reviewer` | Review PL/SQL exception handling — swallowed errors, WHEN OTHERS, propagation, SQLCODE/SQLERRM, FORMAT_ERROR_BACKTRACE, autonomous logging and correlation IDs. |
+| `oracle-index-advisor` | Justify or reject an index with workload evidence — selectivity, column order, DML cost, storage, partition interaction and redundancy against existing indexes. |
+| `oracle-legacy-modernizer` | Assess and safely refactor legacy Oracle PL/SQL — risk-classified, behaviour-preserving, with regression tests. |
+| `oracle-mview-advisor` | Design and review materialized views — fast vs complete refresh, ON COMMIT vs ON DEMAND, MV logs, query rewrite eligibility, refresh cost and staleness. |
+| `oracle-partitioning-advisor` | Decide whether partitioning is justified and design the scheme — range/list/hash/interval/composite, local vs global indexes, pruning, partition-wise joins and maintenance. |
+| `oracle-plsql-optimizer` | Optimise PL/SQL execution — context switching, row-by-row processing, BULK COLLECT/FORALL, collection memory, cursor handling, compiler settings and transaction boundaries. |
+| `oracle-regression-analyst` | Compare two AWR periods per execution to separate a genuine regression from workload growth, detect plan regressions via PLAN_HASH_VALUE, and produce before/after proof that an optimisation worked. |
+| `oracle-scheduler-analyst` | Review and design DBMS_SCHEDULER workloads — jobs, programs, schedules, chains, retry and failure handling, resource consumption, monitoring and credential security. |
+| `oracle-security-reviewer` | Review Oracle SQL/PLSQL for SQL injection, unsafe dynamic SQL, privilege escalation, definer/invoker rights, credential exposure and sensitive-data handling. |
+| `oracle-sql-tuner` | Tune a single Oracle SQL statement from its runtime execution plan — cardinality, access paths, join methods, indexes and hints. |
+| `oracle-transaction-analyst` | Review transaction boundaries and concurrency — COMMIT/ROLLBACK/SAVEPOINT placement, locking, deadlocks, long transactions, autonomous transactions, read consistency and lost updates. |
+| `oracle-version-migration-analyst` | Assess Oracle version compatibility and plan an upgrade path across 11g/12c/18c/19c/21c/23ai — deprecated and desupported features, optimizer and SQL behaviour changes, PL/SQL changes, COMPATIBLE staging and plan stability. |
+<!-- catalogue:agents:end -->
+
+The **specification coverage** below cites the section of `ValidationPrompt.md`
+each agent answers. It changes only when the specification does, so unlike the
+roster above it is maintained by hand.
+
+| Spec §6 | Agent |
+|---|---|
+| 6.1 Oracle Code Analysis | `oracle-code-analyst` |
+| 6.2 SQL Optimization | `oracle-sql-tuner` |
+| 6.3 PL/SQL Optimization | `oracle-plsql-optimizer` |
+| 6.4 Bulk Processing | `oracle-bulk-processing-advisor` |
+| 6.5 Index Optimization | `oracle-index-advisor` |
+| 6.6 Partitioning Optimization | `oracle-partitioning-advisor` |
+| 6.7 Materialized View Optimization | `oracle-mview-advisor` |
+| 6.8 PL/SQL Security | `oracle-security-reviewer` |
+| 6.9 Transaction & Concurrency | `oracle-transaction-analyst` |
+| 6.10 Error Handling | `oracle-error-handling-reviewer` |
+| 6.11 Oracle Security | `oracle-security-reviewer` |
+| 6.12 Oracle Performance Diagnostics | `oracle-diagnostics-advisor` |
+| 6.13 Scheduler | `oracle-scheduler-analyst` |
+| 6.14 Legacy Modernization | `oracle-legacy-modernizer` |
+| 6.15 Oracle Version Migration | `oracle-version-migration-analyst` |
+| 6.16 AWR Analysis | `oracle-awr-analyst` |
+| 6.17 ASH / Blocking Analysis | `oracle-ash-analyst` |
+| 6.18 AWR Comparison & Regression | `oracle-regression-analyst` |
+| §30 Agent Orchestration | `oracle-review-orchestrator` |
+
+`oracle-security-reviewer` deliberately covers both §6.8 (PL/SQL security) and
+§6.11 (Oracle security): the two checklists overlap almost entirely, and
+splitting them would fragment routing without adding coverage.
 
 ### Diagnostics Toolchain
 

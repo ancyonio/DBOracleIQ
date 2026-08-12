@@ -216,6 +216,86 @@ def test_copilot_entry_point_advertises_agents_and_skills():
     assert "oracle_diag" in text, "the evidence toolchain must be the default path"
 
 
+# ---------------------------------------------------------------------------
+# Generated catalogue tables
+# ---------------------------------------------------------------------------
+
+CATALOGUE_TARGETS = [REPO_ROOT / "README.md", REPO_ROOT / "AGENTS.md"]
+CATALOGUE_KEYS = ["prompts", "skills", "agents"]
+
+
+def catalogue_block(path: Path, key: str) -> str:
+    """The text between a catalogue's markers, or '' if the markers are absent."""
+    match = re.search(
+        rf"<!-- catalogue:{key}:start -->(.*?)<!-- catalogue:{key}:end -->",
+        path.read_text(encoding="utf-8"),
+        re.DOTALL,
+    )
+    return match.group(1) if match else ""
+
+
+@pytest.mark.parametrize("path", CATALOGUE_TARGETS, ids=lambda p: p.name)
+@pytest.mark.parametrize("key", CATALOGUE_KEYS)
+def test_catalogue_markers_are_present(key, path):
+    """Losing a marker pair silently freezes that table at its last value."""
+    assert catalogue_block(path, key), (
+        f"{path.name} has no <!-- catalogue:{key}:start/end --> markers; "
+        "sync_catalogues.py would skip it and the table would go stale"
+    )
+
+
+@pytest.mark.parametrize("path", CATALOGUE_TARGETS, ids=lambda p: p.name)
+def test_generated_agent_catalogue_lists_every_agent(path):
+    block = catalogue_block(path, "agents")
+    for agent in sorted(p.stem for p in CLAUDE_AGENT_FILES):
+        assert f"`{agent}`" in block, (
+            f"{path.name} agent catalogue is missing {agent} — "
+            "run: python scripts/sync_catalogues.py"
+        )
+
+
+@pytest.mark.parametrize("path", CATALOGUE_TARGETS, ids=lambda p: p.name)
+def test_generated_skill_catalogue_lists_every_skill(path):
+    block = catalogue_block(path, "skills")
+    for skill in sorted(p.parent.name for p in CLAUDE_SKILL_FILES):
+        assert f"`{skill}`" in block, (
+            f"{path.name} skill catalogue is missing {skill} — "
+            "run: python scripts/sync_catalogues.py"
+        )
+
+
+@pytest.mark.parametrize("path", CATALOGUE_TARGETS, ids=lambda p: p.name)
+def test_generated_prompt_catalogue_lists_every_prompt(path):
+    block = catalogue_block(path, "prompts")
+    for prompt in sorted(p.name for p in (REPO_ROOT / ".github" / "prompts").glob("*.prompt.md")):
+        assert f"`{prompt}`" in block, (
+            f"{path.name} prompt catalogue is missing {prompt} — "
+            "run: python scripts/sync_catalogues.py"
+        )
+
+
+@pytest.mark.parametrize("path", CATALOGUE_TARGETS, ids=lambda p: p.name)
+@pytest.mark.parametrize("key", CATALOGUE_KEYS)
+def test_generated_tables_say_they_are_generated(key, path):
+    """A hand-edit inside the markers is lost on the next sync — say so in it."""
+    assert "sync_catalogues.py" in catalogue_block(path, key)
+
+
+def test_the_two_documents_carry_identical_catalogues():
+    """README and AGENTS.md must never describe different capability sets.
+
+    They are written for different readers — a human and the AI — but a reader
+    comparing them should never find one listing an agent the other does not.
+    """
+    for key in CATALOGUE_KEYS:
+        blocks = [catalogue_block(p, key) for p in CATALOGUE_TARGETS]
+        names = [set(re.findall(r"^\| (`[^`]+`) \|", b, re.MULTILINE)) for b in blocks]
+        assert names[0] == names[1], (
+            f"{key} catalogue differs between README.md and AGENTS.md: "
+            f"symmetric difference {sorted(names[0] ^ names[1])}"
+        )
+
+
 def test_line_endings_are_pinned_for_the_linux_ci_runner():
     """A CRLF checkout breaks every CI validation job.
 

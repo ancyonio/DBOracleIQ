@@ -17,7 +17,7 @@ Follow everything in `AGENTS.md`. Two sections govern all other guidance:
 | Asset | Location | How it loads |
 |---|---|---|
 | Specialised agents (18) | [`.claude/agents/`](.claude/agents/) | Delegated by task — start with `oracle-review-orchestrator`, which sequences the rest. Full roster in [AGENTS.md → Agent Catalogue](AGENTS.md#-agent-catalogue) |
-| Skills (16) | [`.claude/skills/`](.claude/skills/) | Matched by task description — see the catalogue in [docs/copilot-playbook.md](docs/copilot-playbook.md) |
+| Skills (16) | [`.claude/skills/`](.claude/skills/) | Matched by task description — see the catalogue in [AGENTS.md → Skill Catalogue](AGENTS.md#-skill-catalogue) |
 | Prompts (25) | [`.github/prompts/`](.github/prompts/) | Attach for a specific expert lens |
 | Diagnostics toolchain | [`tools/oracle_diag/`](tools/oracle_diag/) | Run it; do not read AWR reports into context |
 | Diagnostics SQL | [`sql/diagnostics/`](sql/diagnostics/) | Copy-runnable ASH/AWR evidence queries |

@@ -40,7 +40,6 @@ ensure_label() {
   gh label create "$1" --color "$2" --description "$3" >/dev/null 2>&1 || true
 }
 
-ensure_label "blocking"     "b60205" "Fails the build; fix before the first push"
 ensure_label "verification" "0e8a16" "Built but never executed; a condition on approval"
 ensure_label "enhancement"  "1d76db" "Real gap, not blocking"
 ensure_label "P1"           "d93f0b" "Do next"
@@ -81,61 +80,10 @@ create_issue() {
   fi
 }
 
-# --- Blocking ---------------------------------------------------------------
-
-create_issue "B-1: Resolve the committed merge-conflict markers in README.md" \
-  "blocking,P1" \
-'`README.md` carries conflict markers committed during the in-progress rebase:
-
-- line 1 `<<<<<<< HEAD`
-- line 4 `=======`
-- line 214 `>>>>>>> e0bb40b (Initial Code for OtacleDBIQ)`
-
-It is the only markdownlint failure in the repository (6 issues in 1 file of
-110), so `markdown-lint.yml` fails on the first push.
-
-**Resolution:** the HEAD side is the two-line GitHub stub; the incoming side is
-the full README. Keep the full content, decide whether the repository title
-should be `DBOracleIQ` or the current heading.
-
-**Verify:** `npx markdownlint-cli2 "**/*.md" "#node_modules"` reports 0 issues.'
-
-create_issue "B-2: Commit .gitattributes and renormalise line endings to LF" \
-  "blocking,P1" \
-'`git init` with the Windows default `core.autocrlf=true` checked the entire
-tree out as CRLF. bash on `ubuntu-latest` rejects a CRLF script —
-`$'"'"'\r'"'"': command not found` on line 1 — so **all five validation scripts die
-before checking anything**, and `oracle-validation.yml` would feed CRLF
-`.pks`/`.pkb` to sqlplus.
-
-`.gitattributes` is already written and pins LF for `*.sh`, `*.py`, `*.sql`,
-`*.md`, `*.yml` and the Oracle source extensions, while leaving
-`tools/tests/fixtures/**` untouched (those are parsed at exact offsets).
-
-**Resolution:**
-
-```bash
-git add .gitattributes
-git add --renormalize .
-git commit -m "Pin line endings to LF for the Linux CI runner"
-```
-
-**Verify:** `file scripts/*.sh` reports no CRLF, and
-`bash scripts/sync-copilot-assets.sh --check` passes without relying on
-`--strip-trailing-cr`.
-
-Caught by the Copilot sync gate on its first run after the checkout —
-`test_line_endings_are_pinned_for_the_linux_ci_runner` asserts the policy stays.'
-
-create_issue "B-3: Decide the fate of LICENSE.md (deleted, unstaged)" \
-  "blocking,P3" \
-'`LICENSE.md` is deleted in the working tree but the deletion is unstaged, so
-the repository is in an ambiguous state mid-rebase.
-
-**Resolution:** either `git checkout -- LICENSE.md` to restore it, or
-`git rm LICENSE.md` to make the removal intentional. If the project is to be
-published, restore or replace it — a repository with no licence is
-all-rights-reserved by default.'
+# The original B-1 (README conflict markers), B-2 (CRLF checkout) and B-3
+# (LICENSE.md deleted-but-unstaged) are all closed -- see the "Closed" table in
+# docs/TODO.md. The repository keeps its tracked MIT `LICENSE`; only the
+# duplicate `LICENSE.md` was removed.
 
 # --- Verification conditions ------------------------------------------------
 
@@ -317,10 +265,12 @@ frontmatter with a `mode` and a description of at least 20 characters. Verify:
 ```bash
 bash scripts/validate-prompt-frontmatter.sh
 bash scripts/validate-prompt-structure.sh
+python scripts/sync_catalogues.py
 ```
 
-Then add them to the prompt tables in `AGENTS.md` and
-`docs/copilot-playbook.md`.'
+The prompt tables in `README.md` and `AGENTS.md` are generated from the prompt
+frontmatter, so `sync_catalogues.py` picks the new files up automatically —
+there is nothing to add by hand.'
 
 # ---------------------------------------------------------------------------
 

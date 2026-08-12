@@ -2,10 +2,17 @@
 .tokengraph/
 .context/
 
+# Python bytecode and test caches — regenerated on every run, and version
+# specific: cpython-311 and cpython-314 copies were both committed, which is
+# 69 files of churn that can never merge cleanly.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
 # OS / editor
 Thumbs.db
 .DS_Store
 
 # Sample test data
 sample/
-docs/
+docs/TODO.md
