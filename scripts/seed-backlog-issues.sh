@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Seed the OracleOptIQ backlog as GitHub issues, once.
+# Seed the OracleDBIQ backlog as GitHub issues, once.
 #
 # The backlog came out of the round-3 readiness assessment. `docs/TODO.md` is
 # the durable copy; this script only moves it into the issue tracker so the work
