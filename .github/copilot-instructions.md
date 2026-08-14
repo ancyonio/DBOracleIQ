@@ -42,7 +42,3 @@ Numbers in your answer must come from that output. If a metric is not in it,
 the correct answer is `Not present in the supplied AWR report.`
 
 ---
-
-*Last Updated: Aug 2026*  
-*Version: 4.0.0*  
-*Maintained by: @Vivek Bhardwaj*
